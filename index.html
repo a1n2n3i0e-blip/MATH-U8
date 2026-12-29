@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>南一版國小數學六上｜第八單元：數量關係（實戰檢定與錯題特訓基地）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button, [data-action] {
+            cursor: pointer;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .edu-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+        }
+        .edu-card-hover {
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .edu-card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.14);
+        }
+        .option-btn {
+            transition: all 0.16s ease;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.16);
+        }
+        .mystery-card {
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .mystery-card:hover:not(:disabled) {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 24px -6px rgba(245, 158, 11, 0.32);
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-4px); }
+        }
+        .animate-shake {
+            animation: shake 0.3s ease;
+        }
+        @keyframes eggWobble {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-10deg) scale(1.06); }
+            40% { transform: rotate(10deg) scale(1.08); }
+            60% { transform: rotate(-8deg) scale(1.06); }
+            80% { transform: rotate(8deg) scale(1.04); }
+        }
+        .animate-egg-wobble {
+            animation: eggWobble 1.6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-14">
+
+    <!-- ==================== 頂部導覽列 ==================== -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#4f46e5] to-indigo-700 text-white flex items-center justify-center text-2xl shadow-sm shrink-0">
+                    📐
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-black text-slate-800 tracking-tight">
+                        📐 南一版國小數學六上｜第八單元：數量關係
+                    </h1>
+                    <p class="text-[11px] sm:text-xs font-bold text-slate-500 mt-0.5">
+                        生活素養與段考進階實戰 × 專屬錯題特訓 × 神獸孵蛋圖鑑
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 self-end sm:self-auto">
+                <button type="button" data-action="open-wrong-bank" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#ef4444] border border-rose-200 font-black text-xs sm:text-sm flex items-center gap-1.5 transition">
+                    <span class="pointer-events-none">📌 錯題題庫 (<span id="header-wrong-count">0</span>)</span>
+                </button>
+                <button type="button" data-action="open-wallet" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-black text-xs sm:text-sm flex items-center gap-1.5 transition">
+                    <span class="pointer-events-none">🐾 神獸圖鑑 (<span id="header-prize-count">0</span>)</span>
+                </button>
+                <button type="button" data-action="toggle-sound" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                    <span id="sound-icon" class="pointer-events-none">🔊</span>
+                    <span id="sound-label" class="pointer-events-none">音效開</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-5">
+
+        <!-- ==================== 視圖 1：主儀表板 (Dashboard View) ==================== -->
+        <div id="dashboard-view" class="space-y-6 animate-pop">
+
+            <!-- 進行中鎖定關卡醒目強制引導橫幅 -->
+            <div id="locked-resume-banner" class="hidden bg-amber-50 border-2 border-[#f59e0b] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+                <div class="flex items-start gap-3">
+                    <span class="text-3xl shrink-0">⏳</span>
+                    <div>
+                        <div class="font-black text-amber-950 text-sm sm:text-base">
+                            ⏳ 你有進行中的鎖定關卡，請完成作答：<span id="locked-stage-name" class="underline text-[#ef4444]"></span>
+                        </div>
+                        <p class="text-xs text-amber-800 mt-0.5 leading-relaxed">
+                            依單次挑戰規定，點選選項開始作答後即不可放棄或重新來過，請點擊右側按鈕繼續完成！
+                        </p>
+                    </div>
+                </div>
+                <button type="button" id="locked-resume-btn" data-action="resume-locked-stage" class="px-5 py-3 rounded-xl bg-[#f59e0b] hover:bg-amber-600 text-white font-black text-sm shadow-xs shrink-0 transition">
+                    繼續完成作答 →
+                </button>
+            </div>
+
+            <!-- 考試規則與單元解題口訣橫幅 -->
+            <div class="bg-gradient-to-r from-[#4f46e5] to-indigo-700 rounded-3xl p-5 sm:p-6 text-white shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-xs font-bold mb-2">
+                            <span>🔒 嚴格單次挑戰制・生活素養與段考進階題庫</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-black tracking-tight">
+                            四大核心關卡（共 20 題）・通關孵化專屬數學神獸！
+                        </h2>
+                        <p class="text-xs sm:text-sm text-indigo-100 mt-1.5 leading-relaxed">
+                            ⚠️ <strong>作答規則：</strong>進入關卡點選第 1 題任何選項後，該關卡即刻鎖定、<strong>無法返回也不可重來</strong>。<br class="hidden sm:inline">
+                            單關答對 <strong>4 題以上（≥ 80%）</strong>即可啟動「🥚 神獸孵蛋器」，孵化不同稀有度的神秘神獸！
+                        </p>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-xs rounded-2xl p-3.5 text-xs space-y-1 shrink-0 border border-white/20">
+                        <div class="font-black text-amber-200">🎯 數量關係解題四步訣：</div>
+                        <div>• <strong>觀察圖表線索</strong>：從第 1、2、3 項找出每次增加多少</div>
+                        <div>• <strong>鎖定不變量</strong>：確認總和、差額、總積或單價是否固定</div>
+                        <div>• <strong>分辨加減與乘法</strong>：分類擇一用加、分步驟用乘</div>
+                        <div>• <strong>注意重複與餘數</strong>：共用邊角要扣除、周期餘數判位置</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 首頁數據統計列（4 張卡片） -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <!-- 1. 已精熟題數 -->
+                <div class="edu-card rounded-2xl p-4 border-l-4 border-l-[#10b981]">
+                    <div class="text-xs font-bold text-slate-500 mb-1">🏆 已精熟題數</div>
+                    <div class="text-2xl sm:text-3xl font-black text-[#10b981]">
+                        <span id="stat-mastered-total">0</span> <span class="text-base font-bold text-slate-400">/ 20 題</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1">正式答對與訂正通過題數</p>
+                </div>
+
+                <!-- 2. 待複習錯題 -->
+                <div class="edu-card rounded-2xl p-4 border-l-4 border-l-[#ef4444] flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-slate-500 mb-1">📌 待複習錯題</div>
+                        <div class="text-2xl sm:text-3xl font-black text-[#ef4444]">
+                            <span id="stat-wrong-count">0</span> <span class="text-base font-bold text-slate-400">題</span>
+                        </div>
+                    </div>
+                    <button type="button" data-action="open-wrong-bank" class="mt-2 w-full py-1.5 px-2.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#ef4444] border border-rose-200 font-black text-xs transition">
+                        開啟錯題題庫 →
+                    </button>
+                </div>
+
+                <!-- 3. 累積正確率 -->
+                <div class="edu-card rounded-2xl p-4 border-l-4 border-l-[#4f46e5]">
+                    <div class="text-xs font-bold text-slate-500 mb-1">🎯 累積正確率</div>
+                    <div class="text-2xl sm:text-3xl font-black text-[#4f46e5]">
+                        <span id="stat-accuracy">0</span><span class="text-lg font-bold">%</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mt-1">共作答 <span id="stat-answered-total">0</span> 題</p>
+                </div>
+
+                <!-- 4. 已孵化神獸 -->
+                <div data-action="open-wallet" class="edu-card edu-card-hover rounded-2xl p-4 border-l-4 border-l-[#f59e0b] flex flex-col justify-between">
+                    <div class="pointer-events-none">
+                        <div class="text-xs font-bold text-slate-500 mb-1">🥚 已孵化神獸</div>
+                        <div class="text-2xl sm:text-3xl font-black text-[#f59e0b]">
+                            <span id="stat-prizes-won">0</span> <span class="text-base font-bold text-slate-400">隻</span>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-amber-700 font-bold mt-2 pointer-events-none">點擊檢視神獸圖鑑 →</p>
+                </div>
+            </section>
+
+            <!-- 四大關卡選擇區 -->
+            <section class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                        <span>🗺️ 選擇檢定關卡（每關 5 題）</span>
+                    </h3>
+                    <span class="text-xs font-bold text-slate-500">孵蛋門檻：單關答對 4 題以上（≥ 80%）</span>
+                </div>
+
+                <div id="stages-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- JS 動態生成 4 個關卡卡片 -->
+                </div>
+            </section>
+
+            <!-- 底部低調教師專用重置鎖 -->
+            <footer class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+                <div>
+                    南一版國小數學六上・第八單元「數量關係」生活素養與段考進階檢定基地
+                </div>
+                <button type="button" data-action="open-teacher-modal" class="px-3 py-1.5 rounded-xl bg-slate-200/70 hover:bg-slate-300 text-slate-600 font-bold flex items-center gap-1.5 transition">
+                    <span class="pointer-events-none">🔑 教師專用重置鎖</span>
+                </button>
+            </footer>
+        </div>
+
+        <!-- ==================== 視圖 2：單次鎖定測驗畫面 (Quiz View) ==================== -->
+        <div id="quiz-view" class="hidden space-y-4 animate-pop">
+            <div class="edu-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button type="button" id="quiz-back-btn" data-action="go-dashboard" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+                        ← 返回大廳
+                    </button>
+                    <div id="quiz-locked-badge" class="hidden px-3 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 font-black text-xs sm:text-sm flex items-center gap-1.5">
+                        <span>🔒 已開始作答・單次挑戰鎖定中（不可返回重來）</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <span id="quiz-stage-label" class="text-xs sm:text-sm font-black text-slate-700">關卡 1</span>
+                    <div class="bg-indigo-50 border border-indigo-200 text-[#4f46e5] font-black text-xs sm:text-sm px-3 py-1 rounded-xl">
+                        第 <span id="quiz-q-num">1</span> / 5 題
+                    </div>
+                </div>
+
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="bg-[#4f46e5] h-full transition-all duration-300" style="width: 20%"></div>
+                </div>
+            </div>
+
+            <div class="edu-card rounded-3xl p-5 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span id="quiz-q-code" class="bg-[#4f46e5] text-white font-black text-xs sm:text-sm px-3 py-1 rounded-xl">
+                            Q1
+                        </span>
+                        <span id="quiz-q-topic" class="bg-slate-100 text-slate-600 font-bold text-xs px-2.5 py-1 rounded-lg">
+                            和不變
+                        </span>
+                    </div>
+
+                    <button type="button" data-action="toggle-quiz-hint" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                        <span class="pointer-events-none">💡 老師解題關鍵</span>
+                    </button>
+                </div>
+
+                <div id="quiz-hint-box" class="hidden mb-4 bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-sm text-amber-950 flex items-start gap-2.5 animate-pop">
+                    <span class="text-lg shrink-0">💡</span>
+                    <div>
+                        <div class="font-bold text-amber-800 text-xs mb-0.5">老師小叮嚀：</div>
+                        <div id="quiz-hint-text" class="leading-relaxed"></div>
+                    </div>
+                </div>
+
+                <div id="quiz-question-text" class="text-base sm:text-xl font-bold text-slate-800 leading-relaxed mb-4"></div>
+
+                <div id="quiz-svg-box" class="hidden my-4 p-4 bg-slate-50 border border-slate-200/80 rounded-2xl flex justify-center items-center overflow-x-auto"></div>
+
+                <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5"></div>
+
+                <div id="quiz-feedback-panel" class="hidden mt-6 pt-5 border-t border-slate-200 animate-pop">
+                    <div id="quiz-feedback-banner" class="rounded-2xl p-4 mb-4 flex items-center gap-3">
+                        <span id="quiz-feedback-icon" class="text-3xl">🎉</span>
+                        <div>
+                            <div id="quiz-feedback-title" class="font-black text-base sm:text-lg">答對了！</div>
+                            <div id="quiz-feedback-sub" class="text-xs sm:text-sm font-medium opacity-90"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 mb-5">
+                        <div class="text-xs font-black text-[#4f46e5] mb-1.5">💡 南一版導師詳細解析</div>
+                        <div id="quiz-explanation-text" class="text-sm sm:text-base text-slate-700 leading-relaxed"></div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="button" id="quiz-next-btn" data-action="next-question" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-[#4f46e5] hover:bg-indigo-700 text-white font-black text-base shadow-xs transition">
+                            下一題 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 視圖 3：關卡結算與限量抽獎畫面 (Result View) ==================== -->
+        <div id="result-view" class="hidden space-y-5 animate-pop">
+            <div class="edu-card rounded-3xl p-6 sm:p-8 text-center">
+                <div class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-black text-xs mb-2" id="res-stage-title">
+                    關卡 1 結算成績
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-800">
+                    本關單次挑戰已完成！
+                </h2>
+
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mt-5">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+                        <div class="text-xs font-bold text-slate-500">答對題數</div>
+                        <div class="text-2xl font-black text-[#10b981] mt-0.5"><span id="res-correct">0</span> / 5</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+                        <div class="text-xs font-bold text-slate-500">正確率</div>
+                        <div class="text-2xl font-black text-[#4f46e5] mt-0.5"><span id="res-rate">0</span>%</div>
+                    </div>
+                    <div id="res-pass-box" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+                        <div class="text-xs font-bold text-slate-500">檢定結果</div>
+                        <div id="res-pass-text" class="text-base sm:text-lg font-black text-[#10b981] mt-1">達標過關</div>
+                    </div>
+                </div>
+
+                <!-- 達標（≥80%）神獸孵蛋器區 -->
+                <div id="draw-section" class="hidden mt-7 pt-6 border-t border-slate-200">
+                    <div id="draw-trigger-box">
+                        <div class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 px-4 py-1.5 rounded-full text-xs sm:text-sm font-black mb-3">
+                            <span>🥚 恭喜達標！獲得 1 顆神秘神獸蛋</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 mb-4">
+                            點擊下方按鈕啟動孵蛋器，看看會孵化出哪一隻稀有數學神獸！
+                        </p>
+                        <button type="button" id="open-draw-grid-btn" data-action="reveal-draw-deck" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#f59e0b] to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-black text-base shadow-md transition">
+                            🥚 啟動神獸孵蛋器 →
+                        </button>
+                    </div>
+
+                    <div id="draw-deck-container" class="hidden">
+                        <p id="draw-instruction" class="text-xs sm:text-sm font-bold text-amber-900 mb-4">
+                            請選擇一顆神獸蛋並點擊敲破蛋殼，孵化你的專屬神獸！
+                        </p>
+                        <div id="six-cards-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl mx-auto"></div>
+                        <div id="draw-result-banner" class="hidden mt-4 max-w-md mx-auto rounded-2xl p-4 font-black text-sm sm:text-base animate-pop"></div>
+                    </div>
+                </div>
+
+                <!-- 未達標（≤ 3 題）提示區 -->
+                <div id="no-draw-section" class="hidden mt-6 pt-6 border-t border-slate-200">
+                    <div class="max-w-md mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-4 text-slate-700 space-y-2.5">
+                        <div class="font-black text-[#ef4444] text-sm">
+                            未達 80% 孵蛋門檻，請前往錯題題庫訂正！
+                        </div>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            依單次挑戰規則本關無法重測，錯題已自動收入錯題題庫供你訂正加強。
+                        </p>
+                        <div>
+                            <button type="button" data-action="open-wrong-bank" class="px-4 py-2 rounded-xl bg-[#ef4444] hover:bg-rose-600 text-white font-black text-xs transition">
+                                📌 前往錯題題庫訂正 →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 本關錯題收錄快捷提示 -->
+                <div id="res-wrong-notice" class="hidden mt-5 max-w-lg mx-auto bg-rose-50 border border-rose-200 rounded-2xl p-4 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-2xl shrink-0">📌</span>
+                        <div>
+                            <div id="res-wrong-notice-title" class="font-black text-sm text-[#ef4444]">
+                                本關錯題已自動收錄至錯題題庫
+                            </div>
+                            <p class="text-xs text-rose-800 mt-0.5">
+                                可隨時進入錯題題庫查看解析並啟動訂正特訓！
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button" data-action="open-wrong-bank" class="px-4 py-2 rounded-xl bg-[#ef4444] hover:bg-rose-600 text-white font-black text-xs shrink-0 transition">
+                        前往錯題本 →
+                    </button>
+                </div>
+
+                <div class="mt-7">
+                    <button type="button" data-action="go-dashboard" class="px-8 py-3.5 rounded-2xl bg-[#4f46e5] hover:bg-indigo-700 text-white font-black text-base shadow-xs transition">
+                        返回關卡大廳 →
+                    </button>
+                </div>
+            </div>
+
+            <!-- 本關 5 題完整解析明細 -->
+            <div class="edu-card rounded-3xl p-5 sm:p-7">
+                <h3 class="text-lg font-black text-slate-800 mb-4">📝 本關 5 題作答明細與導師解析</h3>
+                <div id="res-review-list" class="space-y-4"></div>
+            </div>
+        </div>
+
+        <!-- ==================== 視圖 4：專屬錯題題庫畫面 (Wrong Bank View) ==================== -->
+        <div id="wrong-bank-view" class="hidden space-y-5 animate-pop">
+            <div class="edu-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-l-4 border-l-[#ef4444]">
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" data-action="go-dashboard" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+                        ← 返回大廳
+                    </button>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
+                            <span>📌 專屬錯題題庫與訂正特訓</span>
+                        </h2>
+                        <div class="flex flex-wrap items-center gap-2 mt-1 text-xs font-bold">
+                            <span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-[#ef4444]">
+                                待複習錯題：<span id="wb-pending-count">0</span> 題
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-[#10b981]">
+                                已訂正精熟：<span id="wb-mastered-count">0</span> 題
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" id="wb-start-remedial-btn" data-action="start-remedial" class="px-5 py-3 rounded-xl bg-[#ef4444] hover:bg-rose-600 disabled:bg-slate-300 text-white font-black text-sm shadow-xs transition flex items-center justify-center gap-1.5">
+                    <span class="pointer-events-none">🔥 啟動錯題特訓 (<span id="wb-btn-count">0</span> 題)</span>
+                </button>
+            </div>
+
+            <div id="wrong-bank-list" class="space-y-4"></div>
+        </div>
+
+        <!-- ==================== 視圖 5：錯題訂正特訓畫面 (Remedial Quiz View) ==================== -->
+        <div id="remedial-quiz-view" class="hidden space-y-4 animate-pop">
+            <div class="edu-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 border-l-4 border-l-[#f59e0b]">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-action="open-wrong-bank" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+                        ← 返回錯題題庫
+                    </button>
+                    <div class="px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-black text-xs sm:text-sm">
+                        🔥 錯題訂正特訓（不影響正式關卡成績）
+                    </div>
+                </div>
+
+                <div class="bg-rose-50 border border-rose-200 text-[#ef4444] font-black text-xs sm:text-sm px-3 py-1 rounded-xl">
+                    特訓進度：<span id="rem-q-num">1</span> / <span id="rem-q-total">1</span> 題
+                </div>
+
+                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div id="rem-progress-bar" class="bg-[#f59e0b] h-full transition-all duration-300" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <div class="edu-card rounded-3xl p-5 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span id="rem-tag-num" class="bg-[#ef4444] text-white font-black text-xs sm:text-sm px-3 py-1 rounded-xl">
+                            Q1
+                        </span>
+                        <span id="rem-tag-topic" class="bg-slate-100 text-slate-600 font-bold text-xs px-2.5 py-1 rounded-lg">
+                            錯題訂正
+                        </span>
+                    </div>
+
+                    <button type="button" data-action="toggle-rem-hint" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                        <span class="pointer-events-none">💡 老師解題關鍵</span>
+                    </button>
+                </div>
+
+                <div id="rem-hint-box" class="hidden mb-4 bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-sm text-amber-950 flex items-start gap-2.5 animate-pop">
+                    <span class="text-lg shrink-0">💡</span>
+                    <div>
+                        <div class="font-bold text-amber-800 text-xs mb-0.5">老師解題關鍵提醒：</div>
+                        <div id="rem-hint-text" class="leading-relaxed"></div>
+                    </div>
+                </div>
+
+                <div class="mb-3 inline-flex items-center gap-1.5 bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold px-3 py-1.5 rounded-xl">
+                    <span>⚠️ 正式測驗時誤選：</span>
+                    <span id="rem-prev-wrong" class="font-black text-[#ef4444]"></span>
+                </div>
+
+                <div id="rem-question-content" class="text-base sm:text-xl font-bold text-slate-800 leading-relaxed mb-4"></div>
+
+                <div id="rem-svg-box" class="hidden my-4 p-4 bg-slate-50 border border-slate-200/80 rounded-2xl flex justify-center items-center overflow-x-auto"></div>
+
+                <div id="rem-choice-area" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5"></div>
+
+                <div id="rem-explanation-panel" class="hidden mt-6 pt-5 border-t border-slate-200 animate-pop">
+                    <div id="rem-feedback-banner" class="rounded-2xl p-4 mb-4 flex items-center gap-3">
+                        <span id="rem-feedback-icon" class="text-3xl">🎉</span>
+                        <div>
+                            <div id="rem-feedback-title" class="font-black text-base sm:text-lg">訂正成功！</div>
+                            <div id="rem-feedback-sub" class="text-xs sm:text-sm font-medium opacity-90"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 mb-5">
+                        <div class="text-xs font-black text-[#4f46e5] mb-1.5">💡 南一版導師詳細解析</div>
+                        <div id="rem-explanation-text" class="text-sm sm:text-base text-slate-700 leading-relaxed"></div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="button" data-action="next-remedial-question" id="rem-next-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-[#ef4444] hover:bg-rose-600 text-white font-black text-base shadow-xs transition">
+                            下一題訂正 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== 彈窗 1：我的神獸圖鑑 (Beast Gallery Modal) ==================== -->
+    <div id="wallet-modal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-xl border border-slate-200 animate-pop max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+                <h3 class="text-lg sm:text-xl font-black text-slate-800 flex items-center gap-2">
+                    <span>🐾 我的神獸圖鑑（已孵化夥伴）</span>
+                </h3>
+                <button type="button" data-action="close-wallet" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-black flex items-center justify-center">
+                    ✕
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 mt-2 mb-3">
+                通關答對 4 題以上即可獲得神獸蛋並孵化夥伴，快來收集不同稀有度的數學神獸吧！
+            </p>
+            <div id="wallet-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
+            <div class="pt-4 mt-3 border-t border-slate-200 flex justify-end">
+                <button type="button" data-action="close-wallet" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-black text-sm">
+                    關閉圖鑑
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 彈窗 2：教師專用重置鎖 (Teacher Reset Modal) ==================== -->
+    <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-slate-200 animate-pop">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                    <span>🔑 教師專用重置鎖</span>
+                </h3>
+                <button type="button" data-action="close-teacher-modal" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-black flex items-center justify-center">
+                    ✕
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                輸入教師驗證密碼後，將清空全部進度、單次鎖定狀態、神獸圖鑑與錯題紀錄，供下一位學生重新開始測驗。
+            </p>
+            <label for="teacher-pwd-input" class="block text-xs font-bold text-slate-700 mb-1">請輸入教師密碼（預設：8888）</label>
+            <input type="password" id="teacher-pwd-input" placeholder="請輸入密碼" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500 font-bold text-center text-lg tracking-widest mb-2">
+            <div id="teacher-pwd-error" class="hidden text-xs font-bold text-[#ef4444] text-center mb-3">
+                ❌ 密碼錯誤，無法重置紀錄！
+            </div>
+            <div class="flex gap-2 mt-3">
+                <button type="button" data-action="close-teacher-modal" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+                    取消
+                </button>
+                <button type="button" data-action="confirm-teacher-reset" class="flex-1 py-2.5 rounded-xl bg-[#ef4444] hover:bg-rose-600 text-white font-black text-sm">
+                    確認清空重置
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 1. 沙盒安全儲存 SafeStorage ====================
+        const SafeStorage = (function () {
+            const storageKey = 'nanyi_g6_u8_quantity_relation_v5_egg';
+            const memoryStore = {};
+            function checkLocal() {
+                try {
+                    const k = '__nanyi_probe__';
+                    window.localStorage.setItem(k, '1');
+                    window.localStorage.removeItem(k);
+                    return true;
+                } catch (err) {
+                    return false;
+                }
+            }
+            const canUseLocal = checkLocal();
+            return {
+                key: storageKey,
+                load: function () {
+                    try {
+                        if (canUseLocal) {
+                            return window.localStorage.getItem(storageKey);
+                        }
+                    } catch (err) {}
+                    return Object.prototype.hasOwnProperty.call(memoryStore, storageKey)
+                        ? memoryStore[storageKey]
+                        : null;
+                },
+                save: function (jsonStr) {
+                    memoryStore[storageKey] = jsonStr;
+                    try {
+                        if (canUseLocal) {
+                            window.localStorage.setItem(storageKey, jsonStr);
+                        }
+                    } catch (err) {}
+                }
+            };
+        })();
+
+        // ==================== 2. Web Audio API 輕量音效合成 ====================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioCtx() {
+            if (!soundEnabled) return null;
+            try {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (Ctx) audioCtx = new Ctx();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            } catch (err) {}
+            return audioCtx;
+        }
+
+        function playTone(freq, duration, waveType, delaySec) {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            try {
+                const start = ctx.currentTime + (delaySec || 0);
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = waveType || 'sine';
+                osc.frequency.setValueAtTime(freq, start);
+                gain.gain.setValueAtTime(0.08, start);
+                gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(start);
+                osc.stop(start + duration);
+            } catch (err) {}
+        }
+
+        function sfxClick() { playTone(540, 0.06, 'sine', 0); }
+        function sfxCorrect() {
+            playTone(587.33, 0.12, 'triangle', 0);
+            playTone(880, 0.22, 'triangle', 0.1);
+        }
+        function sfxWrong() {
+            playTone(240, 0.16, 'sawtooth', 0);
+            playTone(185, 0.24, 'sawtooth', 0.12);
+        }
+        function sfxFlipCard() {
+            playTone(660, 0.08, 'sine', 0);
+            playTone(990, 0.16, 'triangle', 0.07);
+        }
+        function sfxPrizeWin() {
+            playTone(523.25, 0.12, 'triangle', 0);
+            playTone(659.25, 0.12, 'triangle', 0.1);
+            playTone(783.99, 0.12, 'triangle', 0.2);
+            playTone(1046.5, 0.3, 'triangle', 0.3);
+        }
+
+        // ==================== 3. 南一版六上第 8 單元：20 道生活素養與段考進階題（SVG 絕不洩漏答案） ====================
+        const STAGES_DATA = [
+            {
+                id: 1,
+                badge: '關卡 1',
+                name: '8-1 和、差、積、商不變',
+                desc: '生活情境實戰：高鐵車廂席次、姊弟年齡時間軸、露營總電量分配、手工餅乾分裝與超商集點。',
+                color: 'indigo',
+                questions: [
+                    {
+                        id: 1,
+                        code: 'Q1',
+                        topic: '和不變（高鐵席次配置）',
+                        q: '高鐵某節車廂共有 65 個座位（包含對號座與自由座）。下表是不同班次的席次分配紀錄，請問「對號座」與「自由座」的關係式為何？當對號座有 39 個時，自由座有幾個？',
+                        svg: '<svg width="340" height="86" viewBox="0 0 340 86"><rect x="14" y="10" width="84" height="22" fill="#e0e7ff" stroke="#cbd5e1"/><text x="56" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#3730a3">對號座(個)</text><rect x="98" y="10" width="56" height="22" fill="#ffffff" stroke="#cbd5e1"/><text x="126" y="25" text-anchor="middle" font-size="11">18</text><rect x="154" y="10" width="56" height="22" fill="#ffffff" stroke="#cbd5e1"/><text x="182" y="25" text-anchor="middle" font-size="11">25</text><rect x="210" y="10" width="56" height="22" fill="#ffffff" stroke="#cbd5e1"/><text x="238" y="25" text-anchor="middle" font-size="11">42</text><rect x="266" y="10" width="60" height="22" fill="#fef3c7" stroke="#f59e0b"/><text x="296" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">39</text><rect x="14" y="32" width="84" height="22" fill="#f1f5f9" stroke="#cbd5e1"/><text x="56" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">自由座(個)</text><rect x="98" y="32" width="56" height="22" fill="#ffffff" stroke="#cbd5e1"/><text x="126" y="47" text-anchor="middle" font-size="11">47</text><rect x="154" y="32" width="56" height="22" fill="#ffffff" stroke="#cbd5e1"/><text x="182" y="47" text-anchor="middle" font-size="11">40</text><rect x="210" y="32" width="56" height="22" fill="#ffffff" stroke="#cbd5e1"/><text x="238" y="47" text-anchor="middle" font-size="11">23</text><rect x="266" y="32" width="60" height="22" fill="#fee2e2" stroke="#ef4444"/><text x="296" y="47" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">？</text><text x="170" y="74" text-anchor="middle" font-size="11" font-weight="bold" fill="#475569">全車廂總座位數固定為 65 個</text></svg>',
+                        options: [
+                            '對號座＋自由座＝65，自由座 36 個',
+                            '對號座－自由座＝65，自由座 26 個',
+                            '對號座＋自由座＝65，自由座 26 個',
+                            '自由座－對號座＝65，自由座 104 個'
+                        ],
+                        ans: 2,
+                        hint: '觀察表格每一欄上下相加：18＋47＝65、25＋40＝65，總座位數不變！',
+                        exp: '<strong>步驟 1：</strong>從表格發現 18＋47＝65、25＋40＝65，所以關係式為「對號座＋自由座＝65」（和不變）。<br><strong>步驟 2：</strong>當對號座有 39 個時，自由座 ＝ 65 － 39 ＝ <strong>26 個</strong>。'
+                    },
+                    {
+                        id: 2,
+                        code: 'Q2',
+                        topic: '差不變（姊弟年齡時間軸）',
+                        q: '姊姊今年 14 歲，弟弟今年 9 歲。若用 Y 表示姊姊未來的年齡，弟弟當時是幾歲？當姊姊 28 歲時，弟弟是幾歲？',
+                        svg: '<svg width="340" height="90" viewBox="0 0 340 90"><line x1="30" y1="26" x2="310" y2="26" stroke="#4f46e5" stroke-width="2.5"/><circle cx="70" cy="26" r="6" fill="#4f46e5"/><text x="70" y="15" text-anchor="middle" font-size="11" font-weight="bold" fill="#3730a3">姊今年 14 歲</text><circle cx="250" cy="26" r="6" fill="#4f46e5"/><text x="250" y="15" text-anchor="middle" font-size="11" font-weight="bold" fill="#3730a3">姊 Y 歲（或 28 歲）</text><line x1="30" y1="64" x2="310" y2="64" stroke="#10b981" stroke-width="2.5"/><circle cx="70" cy="64" r="6" fill="#10b981"/><text x="70" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">弟今年 9 歲</text><circle cx="250" cy="64" r="6" fill="#ef4444"/><text x="250" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#b91c1c">弟 ？ 歲</text><line x1="70" y1="33" x2="70" y2="57" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3,3"/><line x1="250" y1="33" x2="250" y2="57" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3,3"/><text x="160" y="49" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">兩人經過相同年數，年齡差固定</text></svg>',
+                        options: [
+                            '(Y－5) 歲，23 歲',
+                            '(Y＋5) 歲，33 歲',
+                            '(Y－5) 歲，24 歲',
+                            '(14－Y) 歲，19 歲'
+                        ],
+                        ans: 0,
+                        hint: '每過 1 年兩人都同時長大 1 歲，姊姊永遠比弟弟大 14－9＝5 歲。',
+                        exp: '<strong>步驟 1：</strong>今年姊弟相差 14 － 9 ＝ 5（歲），無論過幾年「差不變」。<br><strong>步驟 2：</strong>姊姊 Y 歲時，弟弟為 <strong>(Y－5) 歲</strong>；當 Y ＝ 28 時，28 － 5 ＝ <strong>23 歲</strong>。'
+                    },
+                    {
+                        id: 3,
+                        code: 'Q3',
+                        topic: '積不變（露營區總電量分配）',
+                        q: '某露營區一條迴路的總供電上限固定為 2400 瓦，由連接的帳篷平均分攤。當 2 頂帳篷共用時每頂可用 1200 瓦，3 頂共用時每頂 800 瓦。若同時有 8 頂帳篷平均共用，每頂帳篷最多可用幾瓦？',
+                        svg: '<svg width="340" height="88" viewBox="0 0 340 88"><rect x="105" y="8" width="130" height="24" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><text x="170" y="24" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">迴路總供電上限：2400 瓦</text><path d="M130 32 L65 48 M170 32 L170 48 M210 32 L275 48" stroke="#94a3b8" stroke-width="1.5"/><rect x="16" y="48" width="96" height="30" rx="6" fill="#f8fafc" stroke="#cbd5e1"/><text x="64" y="61" text-anchor="middle" font-size="10" font-weight="bold">2 頂帳篷</text><text x="64" y="74" text-anchor="middle" font-size="10" fill="#475569">每頂 1200 瓦</text><rect x="122" y="48" width="96" height="30" rx="6" fill="#f8fafc" stroke="#cbd5e1"/><text x="170" y="61" text-anchor="middle" font-size="10" font-weight="bold">3 頂帳篷</text><text x="170" y="74" text-anchor="middle" font-size="10" fill="#475569">每頂 800 瓦</text><rect x="228" y="48" width="96" height="30" rx="6" fill="#fee2e2" stroke="#ef4444"/><text x="276" y="61" text-anchor="middle" font-size="10" font-weight="bold" fill="#991b1b">8 頂帳篷</text><text x="276" y="74" text-anchor="middle" font-size="10" font-weight="bold" fill="#b91c1c">每頂 ？ 瓦</text></svg>',
+                        options: ['240 瓦', '400 瓦', '600 瓦', '300 瓦'],
+                        ans: 3,
+                        hint: '帳篷數 × 每頂可用瓦數 ＝ 2400 瓦（積不變），用總瓦數除以 8。',
+                        exp: '<strong>步驟 1：</strong>2 × 1200 ＝ 2400、3 × 800 ＝ 2400，總電量「積不變」。<br><strong>步驟 2：</strong>8 頂帳篷平分時，2400 ÷ 8 ＝ <strong>300 瓦</strong>。'
+                    },
+                    {
+                        id: 4,
+                        code: 'Q4',
+                        topic: '商不變（手工餅乾禮盒分裝）',
+                        q: '烘焙坊將手工餅乾平分裝入禮盒，每盒片數都相同。已知 3 盒共有 54 片，5 盒共有 90 片，8 盒共有 144 片。今天一共烤了 270 片餅乾，可以裝成幾盒？',
+                        svg: '<svg width="340" height="86" viewBox="0 0 340 86"><rect x="14" y="10" width="84" height="22" fill="#e0e7ff" stroke="#cbd5e1"/><text x="56" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#3730a3">禮盒數(盒)</text><rect x="98" y="10" width="56" height="22" fill="#ffffff" stroke="#cbd5e1"/><text x="126" y="25" text-anchor="middle" font-size="11">3</text><rect x="154" y="10" width="56" height="22" fill="#ffffff" stroke="#cbd5e1"/><text x="182" y="25" text-anchor="middle" font-size="11">5</text><rect x="210" y="10" width="56" height="22" fill="#ffffff" stroke="#cbd5e1"/><text x="238" y="25" text-anchor="middle" font-size="11">8</text><rect x="266" y="10" width="60" height="22" fill="#fee2e2" stroke="#ef4444"/><text x="296" y="25" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">？</text><rect x="14" y="32" width="84" height="22" fill="#f1f5f9" stroke="#cbd5e1"/><text x="56" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">總片數(片)</text><rect x="98" y="32" width="56" height="22" fill="#ffffff" stroke="#cbd5e1"/><text x="126" y="47" text-anchor="middle" font-size="11">54</text><rect x="154" y="32" width="56" height="22" fill="#ffffff" stroke="#cbd5e1"/><text x="182" y="47" text-anchor="middle" font-size="11">90</text><rect x="210" y="32" width="56" height="22" fill="#ffffff" stroke="#cbd5e1"/><text x="238" y="47" text-anchor="middle" font-size="11">144</text><rect x="266" y="32" width="60" height="22" fill="#fef3c7" stroke="#f59e0b"/><text x="296" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">270</text><text x="170" y="74" text-anchor="middle" font-size="11" font-weight="bold" fill="#475569">每盒裝入的餅乾片數固定相同</text></svg>',
+                        options: ['12 盒', '15 盒', '14 盒', '18 盒'],
+                        ans: 1,
+                        hint: '先用 54 ÷ 3 算出每盒有幾片餅乾（商不變），再用 270 除以每盒片數。',
+                        exp: '<strong>步驟 1：</strong>每盒片數 ＝ 54 ÷ 3 ＝ 18（片），90 ÷ 5 ＝ 18（片），單盒數量「商不變」。<br><strong>步驟 2：</strong>270 ÷ 18 ＝ <strong>15 盒</strong>。'
+                    },
+                    {
+                        id: 5,
+                        code: 'Q5',
+                        topic: '差不變進階（超商集點增減）',
+                        q: '里歐原有 48 點超商點數，米亞原有 32 點。今天兩人同時參加活動各獲得 15 點，接著兩人又各自兌換飲料花掉 10 點。現在誰的點數比較多？多幾點？',
+                        svg: '<svg width="340" height="88" viewBox="0 0 340 88"><rect x="24" y="14" width="168" height="22" rx="4" fill="#e0e7ff" stroke="#4f46e5"/><text x="108" y="29" text-anchor="middle" font-size="11" font-weight="bold" fill="#3730a3">里歐原有 48 點</text><rect x="192" y="14" width="52" height="22" rx="4" fill="#dcfce7" stroke="#10b981"/><text x="218" y="29" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">+15</text><rect x="24" y="46" width="112" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="80" y="61" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">米亞原有 32 點</text><rect x="136" y="46" width="52" height="22" rx="4" fill="#dcfce7" stroke="#10b981"/><text x="162" y="61" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">+15</text><text x="288" y="43" text-anchor="middle" font-size="10" font-weight="bold" fill="#ef4444">兩人同加 15</text><text x="288" y="57" text-anchor="middle" font-size="10" font-weight="bold" fill="#ef4444">再同減 10</text></svg>',
+                        options: [
+                            '里歐多 21 點',
+                            '米亞多 16 點',
+                            '里歐多 16 點',
+                            '兩人一樣多'
+                        ],
+                        ans: 2,
+                        hint: '同加相同的數、同減相同的數，兩人的差額完全不會改變！',
+                        exp: '<strong>觀念解析：</strong>兩數同時加上 15 點、再同時減去 10 點，差額維持「差不變」。<br><strong>計算：</strong>48 － 32 ＝ 16（點），所以仍是<strong>里歐多 16 點</strong>。（驗證：里歐 48＋15－10＝53，米亞 32＋15－10＝37，53－37＝16）'
+                    }
+                ]
+            },
+            {
+                id: 2,
+                badge: '關卡 2',
+                name: '8-2 搭配與數字組合問題',
+                desc: '生活與段考應用：手搖飲客製配料、展館同進不同出動線、密碼鎖排列、偶數數字卡與高鐵車票種數。',
+                color: 'emerald',
+                questions: [
+                    {
+                        id: 6,
+                        code: 'Q6',
+                        topic: '乘法原理（手搖飲客製搭配）',
+                        q: '手搖飲店推出客製化特調：茶底有 4 種（紅茶、綠茶、烏龍、青茶），配料有 3 種（珍珠、椰果、布丁），冰量有 2 種（少冰、去冰）。各選 1 種搭配，共有幾種不同的飲料組合？',
+                        svg: '<svg width="340" height="88" viewBox="0 0 340 88"><rect x="16" y="12" width="96" height="54" rx="8" fill="#e0e7ff" stroke="#4f46e5"/><text x="64" y="30" text-anchor="middle" font-size="11" font-weight="bold" fill="#3730a3">茶底（4種）</text><text x="64" y="45" text-anchor="middle" font-size="9.5" fill="#4338ca">紅茶 / 綠茶</text><text x="64" y="58" text-anchor="middle" font-size="9.5" fill="#4338ca">烏龍 / 青茶</text><rect x="122" y="12" width="96" height="54" rx="8" fill="#fef3c7" stroke="#f59e0b"/><text x="170" y="30" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">配料（3種）</text><text x="170" y="45" text-anchor="middle" font-size="9.5" fill="#b45309">珍珠 / 椰果</text><text x="170" y="58" text-anchor="middle" font-size="9.5" fill="#b45309">布丁</text><rect x="228" y="12" width="96" height="54" rx="8" fill="#dcfce7" stroke="#10b981"/><text x="276" y="30" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">冰量（2種）</text><text x="276" y="45" text-anchor="middle" font-size="9.5" fill="#047857">少冰 / 去冰</text><text x="170" y="81" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#475569">三類各選 1 項組成一杯飲料</text></svg>',
+                        options: ['9 種', '24 種', '14 種', '36 種'],
+                        ans: 1,
+                        hint: '三個步驟都要選（選茶底 → 選配料 → 選冰量），使用乘法原理相乘。',
+                        exp: '<strong>解題步驟：</strong>茶底 4 種 × 配料 3 種 × 冰量 2 種 ＝ <strong>24 種</strong>。'
+                    },
+                    {
+                        id: 7,
+                        code: 'Q7',
+                        topic: '條件搭配（不同出入口動線）',
+                        q: '科工館展廳設有 A、B、C、D 四個出入口，規定參觀民眾必須從其中一個出入口進入，並從「不同」的出入口離開。請問進出展廳共有幾種不同的路線走法？',
+                        svg: '<svg width="340" height="90" viewBox="0 0 340 90"><rect x="44" y="24" width="252" height="42" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="170" y="49" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">科工館展廳（不走回頭門）</text><circle cx="72" cy="24" r="13" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/><text x="72" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#3730a3">A</text><circle cx="137" cy="24" r="13" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/><text x="137" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#3730a3">B</text><circle cx="203" cy="24" r="13" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/><text x="203" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#3730a3">C</text><circle cx="268" cy="24" r="13" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/><text x="268" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#3730a3">D</text><text x="170" y="82" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ef4444">入口有 4 個選擇，出口不能與入口相同</text></svg>',
+                        options: ['8 種', '15 種', '16 種', '12 種'],
+                        ans: 3,
+                        hint: '入口有 4 種選擇；因為不能從原門離開，出口只剩下 3 種選擇。',
+                        exp: '<strong>解題步驟：</strong>入口有 A、B、C、D 共 4 種選擇；確定入口後，出口只能選其餘 3 個門。<br>4 × 3 ＝ <strong>12 種</strong>（或 3＋3＋3＋3＝12）。'
+                    },
+                    {
+                        id: 8,
+                        code: 'Q8',
+                        topic: '不重複排列（三位數密碼鎖）',
+                        q: '小宇的腳踏車密碼鎖有 3 個轉輪，他決定只用 2、5、8 這三個數字來設定一組「數字不重複」的三位數密碼，請問總共可以排出幾組不同的密碼？',
+                        svg: '<svg width="340" height="88" viewBox="0 0 340 88"><rect x="78" y="14" width="184" height="48" rx="10" fill="#1e293b"/><rect x="94" y="22" width="42" height="32" rx="6" fill="#ffffff"/><text x="115" y="43" text-anchor="middle" font-size="14" font-weight="bold" fill="#4f46e5">?</text><rect x="149" y="22" width="42" height="32" rx="6" fill="#ffffff"/><text x="170" y="43" text-anchor="middle" font-size="14" font-weight="bold" fill="#4f46e5">?</text><rect x="204" y="22" width="42" height="32" rx="6" fill="#ffffff"/><text x="225" y="43" text-anchor="middle" font-size="14" font-weight="bold" fill="#4f46e5">?</text><text x="170" y="79" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#475569">使用數字 { 2 , 5 , 8 } 且三個位數均不重複</text></svg>',
+                        options: ['6 種', '3 種', '9 種', '27 種'],
+                        ans: 0,
+                        hint: '百位有 3 種選法，十位剩 2 種選法，個位剩 1 種選法。',
+                        exp: '<strong>解題步驟：</strong>百位有 3 種選擇 → 十位不能重複剩 2 種 → 個位剩 1 種。<br>3 × 2 × 1 ＝ <strong>6 種</strong>（258, 285, 528, 582, 825, 852）。'
+                    },
+                    {
+                        id: 9,
+                        code: 'Q9',
+                        topic: '條件數字組合（含 0 的二位偶數）',
+                        q: '桌上有 [0]、[3]、[4]、[7] 四張數字卡，任選兩張排成一個「二位數」，且排出的數必須是「偶數」（數字不能重複），共有幾種組合？',
+                        svg: '<svg width="340" height="88" viewBox="0 0 340 88"><rect x="24" y="14" width="32" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="40" y="39" text-anchor="middle" font-size="15" font-weight="bold">0</text><rect x="64" y="14" width="32" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="80" y="39" text-anchor="middle" font-size="15" font-weight="bold">3</text><rect x="104" y="14" width="32" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="120" y="39" text-anchor="middle" font-size="15" font-weight="bold">4</text><rect x="144" y="14" width="32" height="38" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="160" y="39" text-anchor="middle" font-size="15" font-weight="bold">7</text><rect x="206" y="14" width="52" height="38" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/><text x="232" y="31" text-anchor="middle" font-size="10" font-weight="bold" fill="#3730a3">十位</text><text x="232" y="45" text-anchor="middle" font-size="10" fill="#4338ca">不可為0</text><rect x="266" y="14" width="52" height="38" rx="8" fill="#dcfce7" stroke="#10b981" stroke-width="2"/><text x="292" y="31" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">個位</text><text x="292" y="45" text-anchor="middle" font-size="10" fill="#047857">須為偶數</text><text x="170" y="76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ef4444">注意：0 放在個位與十位的限制不同！</text></svg>',
+                        options: ['4 種', '6 種', '5 種', '8 種'],
+                        ans: 2,
+                        hint: '偶數的個位只能是 0 或 4，建議分開討論：(1) 個位是 0 時十位有幾種？(2) 個位是 4 時十位有幾種？',
+                        exp: '<strong>分類討論（加法原理）：</strong><br>① 個位放 <strong>0</strong>：十位可放 3、4、7，共 <strong>3 種</strong>（30, 40, 70）。<br>② 個位放 <strong>4</strong>：十位不能放 0 也不能重複 4，只能放 3、7，共 <strong>2 種</strong>（34, 74）。<br>合計：3 ＋ 2 ＝ <strong>5 種</strong>。'
+                    },
+                    {
+                        id: 10,
+                        code: 'Q10',
+                        topic: '有序路線搭配（區間車票種數）',
+                        q: '某鐵路區間線依序設有「台北、板橋、桃園、新竹、台中」共 5 個車站。車票上必須印出「起站 → 迄站」（例如：台北→桃園 與 桃園→台北 算不同車票），請問共有幾種不同的單程車票？',
+                        svg: '<svg width="340" height="86" viewBox="0 0 340 86"><line x1="36" y1="32" x2="304" y2="32" stroke="#4f46e5" stroke-width="3"/><circle cx="36" cy="32" r="7" fill="#ffffff" stroke="#4f46e5" stroke-width="3"/><text x="36" y="54" text-anchor="middle" font-size="10.5" font-weight="bold">台北</text><circle cx="103" cy="32" r="7" fill="#ffffff" stroke="#4f46e5" stroke-width="3"/><text x="103" y="54" text-anchor="middle" font-size="10.5" font-weight="bold">板橋</text><circle cx="170" cy="32" r="7" fill="#ffffff" stroke="#4f46e5" stroke-width="3"/><text x="170" y="54" text-anchor="middle" font-size="10.5" font-weight="bold">桃園</text><circle cx="237" cy="32" r="7" fill="#ffffff" stroke="#4f46e5" stroke-width="3"/><text x="237" y="54" text-anchor="middle" font-size="10.5" font-weight="bold">新竹</text><circle cx="304" cy="32" r="7" fill="#ffffff" stroke="#4f46e5" stroke-width="3"/><text x="304" y="54" text-anchor="middle" font-size="10.5" font-weight="bold">台中</text><text x="170" y="76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#475569">起站有 5 個車站可選，迄站不能與起站相同</text></svg>',
+                        options: ['10 種', '20 種', '16 種', '25 種'],
+                        ans: 1,
+                        hint: '起站有 5 個車站可選，選好起站後，迄站有其餘 4 個車站可選。',
+                        exp: '<strong>解題步驟：</strong>起站有 5 種選擇，每個起站都可以搭往其他 4 個終點站。<br>5 × 4 ＝ <strong>20 種</strong>。'
+                    }
+                ]
+            },
+            {
+                id: 3,
+                badge: '關卡 3',
+                name: '8-3 規律性與周期餘數問題',
+                desc: '簡化問題找模式：梯形餐桌並排座位、六邊形蜂巢磁鐵、12生肖燈籠周期、數位座位表與火柴棒正方形。',
+                color: 'amber',
+                questions: [
+                    {
+                        id: 11,
+                        code: 'Q11',
+                        topic: '幾何排列規律（梯形餐桌並排）',
+                        q: '營隊將等腰梯形餐桌橫著並排連接（如下圖）：1 張餐桌可坐 5 人，2 張並排可坐 8 人，3 張並排可坐 11 人。照此規律排成 16 張餐桌，一共可以坐幾人？',
+                        svg: '<svg width="340" height="92" viewBox="0 0 340 92"><polygon points="24,26 56,26 66,46 14,46" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/><circle cx="32" cy="19" r="3" fill="#ef4444"/><circle cx="48" cy="19" r="3" fill="#ef4444"/><circle cx="40" cy="53" r="3" fill="#ef4444"/><circle cx="12" cy="36" r="3" fill="#ef4444"/><circle cx="68" cy="36" r="3" fill="#ef4444"/><text x="40" y="72" text-anchor="middle" font-size="10" font-weight="bold">1張：5人</text><polygon points="104,26 132,26 140,46 96,46" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/><polygon points="140,46 132,26 176,26 168,46" fill="#dcfce7" stroke="#10b981" stroke-width="1.8"/><circle cx="112" cy="19" r="3" fill="#ef4444"/><circle cx="124" cy="19" r="3" fill="#ef4444"/><circle cx="148" cy="19" r="3" fill="#ef4444"/><circle cx="160" cy="19" r="3" fill="#ef4444"/><circle cx="118" cy="53" r="3" fill="#ef4444"/><circle cx="154" cy="53" r="3" fill="#ef4444"/><circle cx="94" cy="36" r="3" fill="#ef4444"/><circle cx="178" cy="36" r="3" fill="#ef4444"/><text x="136" y="72" text-anchor="middle" font-size="10" font-weight="bold">2張：8人</text><polygon points="212,26 236,26 243,46 205,46" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/><polygon points="243,46 236,26 274,26 267,46" fill="#dcfce7" stroke="#10b981" stroke-width="1.8"/><polygon points="267,46 274,26 298,26 305,46" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/><text x="255" y="72" text-anchor="middle" font-size="10" font-weight="bold">3張：11人</text></svg>',
+                        options: ['48 人', '53 人', '80 人', '50 人'],
+                        ans: 3,
+                        hint: '1張坐5人，2張坐8人，3張坐11人，每多並排 1 張桌子就會增加 3 個座位！',
+                        exp: '<strong>觀察規律：</strong>5 → 8 → 11，每多 1 張餐桌增加 3 人。<br><strong>算式：</strong>5 ＋ 3 × (16 － 1) ＝ 5 ＋ 45 ＝ <strong>50 人</strong>（或 3 × 16 ＋ 2 ＝ 50）。'
+                    },
+                    {
+                        id: 12,
+                        code: 'Q12',
+                        topic: '多邊形相連規律（蜂巢六邊形）',
+                        q: '用磁力棒排成相連的正六邊形（如下圖）：1 個正六邊形需要 6 根，2 個相連需要 11 根，3 個相連需要 16 根。如果要排成 15 個相連的正六邊形，共需要幾根磁力棒？',
+                        svg: '<svg width="340" height="88" viewBox="0 0 340 88"><polygon points="34,20 52,20 61,35 52,50 34,50 25,35" fill="none" stroke="#4f46e5" stroke-width="2.2"/><text x="43" y="72" text-anchor="middle" font-size="10" font-weight="bold">1個：6根</text><polygon points="104,20 122,20 131,35 122,50 104,50 95,35" fill="none" stroke="#4f46e5" stroke-width="2.2"/><polygon points="131,35 140,20 158,20 167,35 158,50 140,50" fill="none" stroke="#10b981" stroke-width="2.2"/><text x="131" y="72" text-anchor="middle" font-size="10" font-weight="bold">2個：11根</text><polygon points="204,20 222,20 231,35 222,50 204,50 195,35" fill="none" stroke="#4f46e5" stroke-width="2.2"/><polygon points="231,35 240,20 258,20 267,35 258,50 240,50" fill="none" stroke="#10b981" stroke-width="2.2"/><polygon points="267,35 276,20 294,20 303,35 294,50 276,50" fill="none" stroke="#f59e0b" stroke-width="2.2"/><text x="249" y="72" text-anchor="middle" font-size="10" font-weight="bold">3個：16根</text></svg>',
+                        options: ['71 根', '76 根', '75 根', '90 根'],
+                        ans: 1,
+                        hint: '第 1 個用 6 根，之後每增加 1 個正六邊形只需多加 5 根（共用 1 邊）。',
+                        exp: '<strong>觀察規律：</strong>6 → 11 → 16，每多 1 個正六邊形增加 5 根。<br><strong>算式：</strong>6 ＋ 5 × (15 － 1) ＝ 6 ＋ 70 ＝ <strong>76 根</strong>（或 1 ＋ 5 × 15 ＝ 76）。'
+                    },
+                    {
+                        id: 13,
+                        code: 'Q13',
+                        topic: '周期與餘數（十二生肖花燈）',
+                        q: '元宵燈會沿著步道懸掛十二生肖花燈，依照「鼠、牛、虎、兔、龍、蛇、馬、羊、猴、雞、狗、豬」的順序重複排列。請問第 95 盞花燈是什麼動物？',
+                        svg: '<svg width="340" height="84" viewBox="0 0 340 84"><line x1="16" y1="16" x2="324" y2="16" stroke="#f59e0b" stroke-width="2"/><rect x="20" y="22" width="36" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b"/><text x="38" y="36" text-anchor="middle" font-size="9" fill="#92400e">第1盞</text><text x="38" y="50" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">鼠</text><rect x="64" y="22" width="36" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b"/><text x="82" y="36" text-anchor="middle" font-size="9" fill="#92400e">第2盞</text><text x="82" y="50" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">牛</text><rect x="108" y="22" width="36" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b"/><text x="126" y="36" text-anchor="middle" font-size="9" fill="#92400e">第3盞</text><text x="126" y="50" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">虎</text><text x="164" y="44" text-anchor="middle" font-size="13" font-weight="bold" fill="#64748b">…</text><rect x="184" y="22" width="40" height="34" rx="8" fill="#e0e7ff" stroke="#4f46e5"/><text x="204" y="36" text-anchor="middle" font-size="9" fill="#3730a3">第12盞</text><text x="204" y="50" text-anchor="middle" font-size="11" font-weight="bold" fill="#312e81">豬</text><rect x="232" y="22" width="40" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b"/><text x="252" y="36" text-anchor="middle" font-size="9" fill="#92400e">第13盞</text><text x="252" y="50" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">鼠</text><rect x="282" y="22" width="42" height="34" rx="8" fill="#fee2e2" stroke="#ef4444"/><text x="303" y="36" text-anchor="middle" font-size="9" fill="#991b1b">第95盞</text><text x="303" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">？</text><text x="170" y="75" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#475569">每 12 盞花燈為一個循環周期</text></svg>',
+                        options: ['猴', '雞', '狗', '豬'],
+                        ans: 2,
+                        hint: '12 個生肖一循環，先算 95 ÷ 12 的餘數，再從「鼠」開始數到該餘數。',
+                        exp: '<strong>解題步驟：</strong>95 ÷ 12 ＝ 7（組）… 11（盞）。<br>餘數 11 代表新一組的第 11 個生肖：1鼠、2牛、3虎、4兔、5龍、6蛇、7馬、8羊、9猴、10雞、<strong>11狗</strong>。'
+                    },
+                    {
+                        id: 14,
+                        code: 'Q14',
+                        topic: '座位表周期定位（餘數判排與列）',
+                        q: '數位劇院每橫排有 4 個座位，編號順序如下圖所示（1～4號在第一排、5～8號在第二排…）。請問 67 號座位是在第幾排的哪個位置？',
+                        svg: '<svg width="340" height="90" viewBox="0 0 340 90"><rect x="34" y="8" width="68" height="20" fill="#e0e7ff" stroke="#cbd5e1"/><text x="68" y="22" text-anchor="middle" font-size="10" font-weight="bold" fill="#3730a3">左靠窗</text><rect x="102" y="8" width="68" height="20" fill="#fef3c7" stroke="#cbd5e1"/><text x="136" y="22" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">左走道</text><rect x="170" y="8" width="68" height="20" fill="#dcfce7" stroke="#cbd5e1"/><text x="204" y="22" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">右走道</text><rect x="238" y="8" width="68" height="20" fill="#f1f5f9" stroke="#cbd5e1"/><text x="272" y="22" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">右靠窗</text><rect x="34" y="28" width="68" height="18" fill="#fff" stroke="#cbd5e1"/><text x="68" y="41" text-anchor="middle" font-size="10">1</text><rect x="102" y="28" width="68" height="18" fill="#fff" stroke="#cbd5e1"/><text x="136" y="41" text-anchor="middle" font-size="10">2</text><rect x="170" y="28" width="68" height="18" fill="#fff" stroke="#cbd5e1"/><text x="204" y="41" text-anchor="middle" font-size="10">3</text><rect x="238" y="28" width="68" height="18" fill="#fff" stroke="#cbd5e1"/><text x="272" y="41" text-anchor="middle" font-size="10">4</text><rect x="34" y="46" width="68" height="18" fill="#fff" stroke="#cbd5e1"/><text x="68" y="59" text-anchor="middle" font-size="10">5</text><rect x="102" y="46" width="68" height="18" fill="#fff" stroke="#cbd5e1"/><text x="136" y="59" text-anchor="middle" font-size="10">6</text><rect x="170" y="46" width="68" height="18" fill="#fff" stroke="#cbd5e1"/><text x="204" y="59" text-anchor="middle" font-size="10">7</text><rect x="238" y="46" width="68" height="18" fill="#fff" stroke="#cbd5e1"/><text x="272" y="59" text-anchor="middle" font-size="10">8</text><rect x="34" y="64" width="68" height="18" fill="#fff" stroke="#cbd5e1"/><text x="68" y="77" text-anchor="middle" font-size="10">9</text><rect x="102" y="64" width="68" height="18" fill="#fff" stroke="#cbd5e1"/><text x="136" y="77" text-anchor="middle" font-size="10">10</text><rect x="170" y="64" width="68" height="18" fill="#fff" stroke="#cbd5e1"/><text x="204" y="77" text-anchor="middle" font-size="10">11</text><rect x="238" y="64" width="68" height="18" fill="#fff" stroke="#cbd5e1"/><text x="272" y="77" text-anchor="middle" font-size="10">12</text></svg>',
+                        options: [
+                            '第 17 排右走道',
+                            '第 16 排右走道',
+                            '第 17 排左走道',
+                            '第 16 排右靠窗'
+                        ],
+                        ans: 0,
+                        hint: '每排 4 個座位，先算 67 ÷ 4 的商與餘數；若有餘數，排數要「商＋1」。',
+                        exp: '<strong>解題步驟：</strong>67 ÷ 4 ＝ 16（排）… 3（號）。<br>① 已經坐滿 16 排又多出 3 個座位，所以排數是 16 ＋ 1 ＝ <strong>第 17 排</strong>。<br>② 餘數 3 對應第 3 個直行，即 <strong>右走道</strong>。'
+                    },
+                    {
+                        id: 15,
+                        code: 'Q15',
+                        topic: '逆向推算規律（牙籤排相連正方形）',
+                        q: '芸娜用牙籤排相連的正方形（如下圖）：排 1 個正方形需要 4 根，2 個需要 7 根，3 個需要 10 根。如果她手邊一共有 85 根牙籤，最多可以排出幾個相連的正方形？',
+                        svg: '<svg width="340" height="84" viewBox="0 0 340 84"><rect x="34" y="16" width="38" height="38" fill="none" stroke="#4f46e5" stroke-width="2.2"/><text x="53" y="72" text-anchor="middle" font-size="10" font-weight="bold">1個：4根</text><rect x="108" y="16" width="38" height="38" fill="none" stroke="#4f46e5" stroke-width="2.2"/><rect x="146" y="16" width="38" height="38" fill="none" stroke="#10b981" stroke-width="2.2"/><text x="146" y="72" text-anchor="middle" font-size="10" font-weight="bold">2個：7根</text><rect x="214" y="16" width="38" height="38" fill="none" stroke="#4f46e5" stroke-width="2.2"/><rect x="252" y="16" width="38" height="38" fill="none" stroke="#10b981" stroke-width="2.2"/><rect x="290" y="16" width="38" height="38" fill="none" stroke="#f59e0b" stroke-width="2.2"/><text x="271" y="72" text-anchor="middle" font-size="10" font-weight="bold">3個：10根</text></svg>',
+                        options: ['27 個', '29 個', '30 個', '28 個'],
+                        ans: 3,
+                        hint: '先把第 1 個正方形左邊那 1 根拿開，之後每排 1 個正方形都剛好需要 3 根牙籤！',
+                        exp: '<strong>解題步驟：</strong>總牙籤數 ＝ 1 ＋ 3 × 正方形個數。<br>① 先扣掉最左邊的 1 根：85 － 1 ＝ 84（根）。<br>② 每 3 根可排 1 個正方形：84 ÷ 3 ＝ <strong>28 個</strong>。'
+                    }
+                ]
+            },
+            {
+                id: 4,
+                badge: '關卡 4',
+                name: '方陣問題與段考進階挑戰',
+                desc: '無提示純推理挑戰：空心六邊形頂點扣除、實心花圃由外推總數、海報重疊、棋盤格遞增與橫向置物櫃定位。',
+                color: 'rose',
+                questions: [
+                    {
+                        id: 16,
+                        code: 'Q16',
+                        topic: '空心多邊形方陣（頂點共用扣除）',
+                        q: '校慶園遊會布置空心正六邊形旗幟陣列：如圖所示，若每邊插 3 支旗子（6 個頂點共用），共需 12 支。若要擴大排成「每邊 14 支旗子」的空心正六邊形，一共需要幾支旗子？',
+                        svg: '<svg width="340" height="96" viewBox="0 0 340 96"><polygon points="145,14 195,14 220,48 195,82 145,82 120,48" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,3"/><circle cx="145" cy="14" r="4.5" fill="#ef4444"/><circle cx="170" cy="14" r="4" fill="#4f46e5"/><circle cx="195" cy="14" r="4.5" fill="#ef4444"/><circle cx="207.5" cy="31" r="4" fill="#4f46e5"/><circle cx="220" cy="48" r="4.5" fill="#ef4444"/><circle cx="207.5" cy="65" r="4" fill="#4f46e5"/><circle cx="195" cy="82" r="4.5" fill="#ef4444"/><circle cx="170" cy="82" r="4" fill="#4f46e5"/><circle cx="145" cy="82" r="4.5" fill="#ef4444"/><circle cx="132.5" cy="65" r="4" fill="#4f46e5"/><circle cx="120" cy="48" r="4.5" fill="#ef4444"/><circle cx="132.5" cy="31" r="4" fill="#4f46e5"/><text x="275" y="44" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">每邊 3 支範例</text><text x="275" y="60" text-anchor="middle" font-size="10" fill="#ef4444">（6 個頂點共用）</text></svg>',
+                        options: ['78 支', '72 支', '80 支', '84 支'],
+                        ans: 0,
+                        hint: '正六邊形有 6 條邊與 6 個共用頂點，每邊扣掉 1 個重複頂點後再乘以 6。',
+                        exp: '<strong>解題步驟：</strong>6 條邊共有 6 個頂點被重複計算一次。<br><strong>方法一：</strong>(14 － 1) × 6 ＝ 13 × 6 ＝ <strong>78 支</strong>。<br><strong>方法二：</strong>14 × 6 － 6 ＝ 84 － 6 ＝ <strong>78 支</strong>。'
+                    },
+                    {
+                        id: 17,
+                        code: 'Q17',
+                        topic: '實心正方形方陣逆推（由外圈求總數）',
+                        q: '園藝社在廣場排了一個「實心正方形」盆栽花圃，已知最外圈一週總共有 36 盆花。請問整個實心正方形花圃裡面一共有幾盆花？',
+                        svg: '<svg width="340" height="96" viewBox="0 0 340 96"><rect x="126" y="10" width="88" height="76" rx="6" fill="#dcfce7" stroke="#10b981" stroke-width="5"/><rect x="138" y="22" width="64" height="52" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4,3"/><text x="170" y="53" text-anchor="middle" font-size="18" font-weight="bold" fill="#64748b">？</text><text x="275" y="44" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">實心正方形花圃</text><text x="275" y="60" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ef4444">最外圈共 36 盆</text></svg>',
+                        options: ['81 盆', '121 盆', '100 盆', '144 盆'],
+                        ans: 2,
+                        hint: '先由最外圈總數反推每邊有幾盆：(36 ＋ 4) ÷ 4；算出每邊盆數後再自乘求實心總數！',
+                        exp: '<strong>步驟 1（求每邊盆數）：</strong>最外圈 4 個角被扣掉，所以先補回 4 個角再除以 4：(36 ＋ 4) ÷ 4 ＝ 40 ÷ 4 ＝ 10（盆/邊）。<br><strong>步驟 2（求實心總盆數）：</strong>10 × 10 ＝ <strong>100 盆</strong>。'
+                    },
+                    {
+                        id: 18,
+                        code: 'Q18',
+                        topic: '重疊連接長度問題（海報橫向黏貼）',
+                        q: '美勞課將每張長 15 公分的長方形海報紙橫向連接黏貼，相鄰兩張海報的接縫處都重疊 3 公分（如下圖）。如果將 12 張海報紙依此規律黏成一長條，總長度是多少公分？',
+                        svg: '<svg width="340" height="90" viewBox="0 0 340 90"><rect x="34" y="22" width="104" height="34" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/><rect x="116" y="22" width="104" height="34" fill="#dcfce7" stroke="#10b981" stroke-width="2" fill-opacity="0.82"/><rect x="198" y="22" width="104" height="34" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" fill-opacity="0.82"/><line x1="34" y1="14" x2="138" y2="14" stroke="#4f46e5" stroke-width="1.5"/><text x="86" y="11" text-anchor="middle" font-size="10" font-weight="bold" fill="#3730a3">單張長 15 cm</text><rect x="116" y="22" width="22" height="34" fill="#ef4444" fill-opacity="0.22"/><text x="127" y="72" text-anchor="middle" font-size="10" font-weight="bold" fill="#ef4444">重疊 3 cm</text><rect x="198" y="22" width="22" height="34" fill="#ef4444" fill-opacity="0.22"/><text x="209" y="72" text-anchor="middle" font-size="10" font-weight="bold" fill="#ef4444">重疊 3 cm</text></svg>',
+                        options: ['144 公分', '147 公分', '150 公分', '180 公分'],
+                        ans: 1,
+                        hint: '12 張海報總長 15×12，但中間共有 11 個接縫重疊處，每個接縫要扣掉 3 公分！',
+                        exp: '<strong>方法一（總長扣重疊）：</strong>12 張海報共有 12 － 1 ＝ 11 個重疊處。<br>15 × 12 － 3 × 11 ＝ 180 － 33 ＝ <strong>147 公分</strong>。<br><strong>方法二（首張加新增）：</strong>15 ＋ (15 － 3) × 11 ＝ 15 ＋ 132 ＝ <strong>147 公分</strong>。'
+                    },
+                    {
+                        id: 19,
+                        code: 'Q19',
+                        topic: '複合方格規律（求白方塊數量）',
+                        q: '觀察下方由黑、白方塊組成的規律圖案（圖一為 3×3 方格、圖二為 3×5 方格、圖三為 3×7 方格）。照此規律繼續排下去，請問「圖十」需要用到多少個「白色」方塊？',
+                        svg: '<svg width="340" height="94" viewBox="0 0 340 94"><g transform="translate(18,14)"><rect x="0" y="0" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="14" y="0" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="28" y="0" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="0" y="14" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="14" y="14" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="28" y="14" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="0" y="28" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="14" y="28" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="28" y="28" width="14" height="14" fill="#fff" stroke="#64748b"/><text x="21" y="60" text-anchor="middle" font-size="10.5" font-weight="bold">圖一</text></g><g transform="translate(88,14)"><rect x="0" y="0" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="14" y="0" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="28" y="0" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="42" y="0" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="56" y="0" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="0" y="14" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="14" y="14" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="28" y="14" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="42" y="14" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="56" y="14" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="0" y="28" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="14" y="28" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="28" y="28" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="42" y="28" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="56" y="28" width="14" height="14" fill="#fff" stroke="#64748b"/><text x="35" y="60" text-anchor="middle" font-size="10.5" font-weight="bold">圖二</text></g><g transform="translate(186,14)"><rect x="0" y="0" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="14" y="0" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="28" y="0" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="42" y="0" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="56" y="0" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="70" y="0" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="84" y="0" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="0" y="14" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="14" y="14" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="28" y="14" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="42" y="14" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="56" y="14" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="70" y="14" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="84" y="14" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="0" y="28" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="14" y="28" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="28" y="28" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="42" y="28" width="14" height="14" fill="#1e293b" stroke="#64748b"/><rect x="56" y="28" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="70" y="28" width="14" height="14" fill="#fff" stroke="#64748b"/><rect x="84" y="28" width="14" height="14" fill="#1e293b" stroke="#64748b"/><text x="49" y="60" text-anchor="middle" font-size="10.5" font-weight="bold">圖三</text></g><text x="312" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#64748b">…</text></svg>',
+                        options: ['30 個', '36 個', '63 個', '33 個'],
+                        ans: 3,
+                        hint: '直接數圖一、圖二、圖三各自的「白色」方塊數：圖一有 6 白、圖二有 9 白、圖三有 12 白！',
+                        exp: '<strong>觀察白方塊規律：</strong><br>圖一有 <strong>6</strong> 個白方塊；圖二有 <strong>9</strong> 個白方塊；圖三有 <strong>12</strong> 個白方塊。<br>每往下一張圖都會增加 2 行（共 6 格，其中 3 黑 3 白），即白方塊每次 ＋3。<br><strong>圖十白方塊數：</strong>6 ＋ 3 × (10 － 1) ＝ 6 ＋ 27 ＝ <strong>33 個</strong>。'
+                    },
+                    {
+                        id: 20,
+                        code: 'Q20',
+                        topic: '橫向三列置物櫃定位（行與列辨析）',
+                        q: '學校走廊的置物櫃橫向排列成 3 列，編號由上往下、由左往右依序編排（如下圖所示）。請問「86 號」置物櫃位在第幾行第幾列？',
+                        svg: '<svg width="340" height="92" viewBox="0 0 340 92"><rect x="14" y="10" width="52" height="20" fill="#f1f5f9" stroke="#cbd5e1"/><text x="40" y="24" text-anchor="middle" font-size="10" font-weight="bold">行列</text><rect x="66" y="10" width="42" height="20" fill="#e0e7ff" stroke="#cbd5e1"/><text x="87" y="24" text-anchor="middle" font-size="10" font-weight="bold" fill="#3730a3">第1行</text><rect x="108" y="10" width="42" height="20" fill="#e0e7ff" stroke="#cbd5e1"/><text x="129" y="24" text-anchor="middle" font-size="10" font-weight="bold" fill="#3730a3">第2行</text><rect x="150" y="10" width="42" height="20" fill="#e0e7ff" stroke="#cbd5e1"/><text x="171" y="24" text-anchor="middle" font-size="10" font-weight="bold" fill="#3730a3">第3行</text><rect x="192" y="10" width="42" height="20" fill="#e0e7ff" stroke="#cbd5e1"/><text x="213" y="24" text-anchor="middle" font-size="10" font-weight="bold" fill="#3730a3">第4行</text><rect x="14" y="30" width="52" height="18" fill="#f8fafc" stroke="#cbd5e1"/><text x="40" y="43" text-anchor="middle" font-size="10" font-weight="bold">第1列</text><rect x="66" y="30" width="42" height="18" fill="#fff" stroke="#cbd5e1"/><text x="87" y="43" text-anchor="middle" font-size="10">1</text><rect x="108" y="30" width="42" height="18" fill="#fff" stroke="#cbd5e1"/><text x="129" y="43" text-anchor="middle" font-size="10">4</text><rect x="150" y="30" width="42" height="18" fill="#fff" stroke="#cbd5e1"/><text x="171" y="43" text-anchor="middle" font-size="10">7</text><rect x="192" y="30" width="42" height="18" fill="#fff" stroke="#cbd5e1"/><text x="213" y="43" text-anchor="middle" font-size="10">10</text><rect x="14" y="48" width="52" height="18" fill="#f8fafc" stroke="#cbd5e1"/><text x="40" y="61" text-anchor="middle" font-size="10" font-weight="bold">第2列</text><rect x="66" y="48" width="42" height="18" fill="#fff" stroke="#cbd5e1"/><text x="87" y="61" text-anchor="middle" font-size="10">2</text><rect x="108" y="48" width="42" height="18" fill="#fff" stroke="#cbd5e1"/><text x="129" y="61" text-anchor="middle" font-size="10">5</text><rect x="150" y="48" width="42" height="18" fill="#fff" stroke="#cbd5e1"/><text x="171" y="61" text-anchor="middle" font-size="10">8</text><rect x="192" y="48" width="42" height="18" fill="#fff" stroke="#cbd5e1"/><text x="213" y="61" text-anchor="middle" font-size="10">11</text><rect x="14" y="66" width="52" height="18" fill="#f8fafc" stroke="#cbd5e1"/><text x="40" y="79" text-anchor="middle" font-size="10" font-weight="bold">第3列</text><rect x="66" y="66" width="42" height="18" fill="#fff" stroke="#cbd5e1"/><text x="87" y="79" text-anchor="middle" font-size="10">3</text><rect x="108" y="66" width="42" height="18" fill="#fff" stroke="#cbd5e1"/><text x="129" y="79" text-anchor="middle" font-size="10">6</text><rect x="150" y="66" width="42" height="18" fill="#fff" stroke="#cbd5e1"/><text x="171" y="79" text-anchor="middle" font-size="10">9</text><rect x="192" y="66" width="42" height="18" fill="#fff" stroke="#cbd5e1"/><text x="213" y="79" text-anchor="middle" font-size="10">12</text><rect x="246" y="24" width="80" height="48" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.8"/><text x="286" y="44" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">86 號置物櫃</text><text x="286" y="61" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b91c1c">第 ？ 行第 ？ 列</text></svg>',
+                        options: [
+                            '第 29 行第 2 列',
+                            '第 28 行第 2 列',
+                            '第 29 行第 1 列',
+                            '第 28 行第 3 列'
+                        ],
+                        ans: 0,
+                        hint: '每直行有 3 個櫃子，先算 86 ÷ 3 的商與餘數；沒整除時行數要「商＋1」。',
+                        exp: '<strong>解題步驟：</strong>每直行有 3 個編號，計算 86 ÷ 3 ＝ 28（行）… 2（個）。<br>① 排滿 28 行後還有餘數 2，所以位在 28 ＋ 1 ＝ <strong>第 29 行</strong>。<br>② 餘數 2 代表該行的第 2 個位置，即 <strong>第 2 列</strong>。'
+                    }
+                ]
+            }
+        ];
+
+        // ==================== 4. 限量獎卡池與選項 Fisher-Yates 洗牌工具 ====================
+        function createShuffledOptionOrder() {
+            const order = [0, 1, 2, 3];
+            for (let i = order.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = order[i];
+                order[i] = order[j];
+                order[j] = tmp;
+            }
+            return order;
+        }
+
+        function ensureStageShuffledOrders(stageId) {
+            let rec = appState.stages[stageId];
+            if (!rec) {
+                rec = {
+                    status: 'ready',
+                    answers: [],
+                    shuffledOrders: [],
+                    correctCount: 0,
+                    deckRevealed: false,
+                    rewardClaimed: false,
+                    deck: createShuffledSixDeck(),
+                    pickedCardIndex: null,
+                    drawResult: null
+                };
+            }
+            if (!Array.isArray(rec.shuffledOrders)) {
+                rec.shuffledOrders = [];
+            }
+            let changed = false;
+            while (rec.shuffledOrders.length < 5) {
+                rec.shuffledOrders.push(createShuffledOptionOrder());
+                changed = true;
+            }
+            appState.stages[stageId] = rec;
+            if (changed) saveAppState();
+            return rec;
+        }
+
+        // ==================== 4. 神獸孵蛋池配置（多元稀有度神獸） ====================
+        const MYTHICAL_BEASTS = [
+            { isPrize: true, rarity: 'SSR 傳說', icon: '🐉', eggColor: 'from-amber-400 via-yellow-500 to-orange-500', title: '金焰算術神龍', desc: '掌控數字規律的傳說神龍，一眼就能看穿複雜數列！' },
+            { isPrize: true, rarity: 'SSR 傳說', icon: '🦄', eggColor: 'from-indigo-500 via-purple-500 to-pink-500', title: '星辰幾何獨角獸', desc: '頭頂閃耀幾何光輝的聖獸，最擅長方陣與圖形推理！' },
+            { isPrize: true, rarity: 'SR 史詩', icon: '🦊', eggColor: 'from-rose-400 via-orange-400 to-amber-400', title: '九尾邏輯靈狐', desc: '擁有九條智慧尾巴的靈狐，輕鬆破解各種搭配組合！' },
+            { isPrize: true, rarity: 'SR 史詩', icon: '🦅', eggColor: 'from-sky-400 via-blue-500 to-indigo-500', title: '蒼穹雷霆獅鷲', desc: '振翅翱翔天際的守護獸，總能精準鎖定和差積商不變量！' },
+            { isPrize: true, rarity: 'R 稀有', icon: '🐢', eggColor: 'from-emerald-400 via-teal-500 to-cyan-600', title: '碧波玄武神龜', desc: '背負河圖洛書紋路的穩重神龜，計算周期餘數從不出錯！' },
+            { isPrize: true, rarity: 'R 稀有', icon: '🦉', eggColor: 'from-violet-400 via-purple-500 to-indigo-600', title: '月影智慧貓頭鷹', desc: '在夜空中洞察細節的學者神鳥，幫你避開所有題目陷阱！' }
+        ];
+
+        function createShuffledSixDeck() {
+            const pool = MYTHICAL_BEASTS.map(c => ({ ...c }));
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = pool[i];
+                pool[i] = pool[j];
+                pool[j] = tmp;
+            }
+            return pool.slice(0, 3);
+        }
+
+        // ==================== 5. 應用程式狀態管理 ====================
+        let appState = {
+            stages: {},
+            wonPrizes: [],
+            wrongQuestions: {},
+            masteredIds: []
+        };
+
+        let activeStageId = null;
+        let remedialQueue = [];
+        let remedialIndex = 0;
+
+        function loadAppState() {
+            const raw = SafeStorage.load();
+            if (!raw) return;
+            try {
+                const parsed = JSON.parse(raw);
+                appState = {
+                    stages: parsed.stages && typeof parsed.stages === 'object' ? parsed.stages : {},
+                    wonPrizes: Array.isArray(parsed.wonPrizes) ? parsed.wonPrizes : [],
+                    wrongQuestions: parsed.wrongQuestions && typeof parsed.wrongQuestions === 'object' ? parsed.wrongQuestions : {},
+                    masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : []
+                };
+            } catch (err) {}
+        }
+
+        function saveAppState() {
+            try {
+                SafeStorage.save(JSON.stringify(appState));
+            } catch (err) {}
+        }
+
+        function getWrongList() {
+            return Object.values(appState.wrongQuestions || {});
+        }
+
+        function hideAllViews() {
+            document.getElementById('dashboard-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('result-view').classList.add('hidden');
+            document.getElementById('wrong-bank-view').classList.add('hidden');
+            document.getElementById('remedial-quiz-view').classList.add('hidden');
+        }
+
+        // ==================== 6. 主儀表板渲染 ====================
+        function renderDashboard() {
+            const wrongList = getWrongList();
+            const wrongCount = wrongList.length;
+
+            document.getElementById('header-wrong-count').textContent = wrongCount;
+            document.getElementById('header-prize-count').textContent = appState.wonPrizes.length;
+            document.getElementById('stat-wrong-count').textContent = wrongCount;
+            document.getElementById('stat-prizes-won').textContent = appState.wonPrizes.length;
+            document.getElementById('stat-mastered-total').textContent = appState.masteredIds.length;
+
+            // 檢查是否有進行中的單次鎖定關卡
+            let lockedStage = null;
+            for (let i = 0; i < STAGES_DATA.length; i++) {
+                const st = STAGES_DATA[i];
+                const rec = appState.stages[st.id];
+                if (rec && rec.status === 'in_progress') {
+                    lockedStage = st;
+                    break;
+                }
+            }
+
+            const resumeBanner = document.getElementById('locked-resume-banner');
+            if (lockedStage) {
+                document.getElementById('locked-stage-name').textContent = `${lockedStage.badge}：${lockedStage.name}`;
+                document.getElementById('locked-resume-btn').dataset.stageId = String(lockedStage.id);
+                resumeBanner.classList.remove('hidden');
+            } else {
+                resumeBanner.classList.add('hidden');
+            }
+
+            // 計算累積正確率
+            let totalCorrect = 0;
+            let totalAnswered = 0;
+            STAGES_DATA.forEach(st => {
+                const rec = appState.stages[st.id];
+                if (rec && Array.isArray(rec.answers)) {
+                    totalAnswered += rec.answers.length;
+                    totalCorrect += rec.correctCount || 0;
+                }
+            });
+
+            const acc = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+            document.getElementById('stat-accuracy').textContent = acc;
+            document.getElementById('stat-answered-total').textContent = totalAnswered;
+
+            // 渲染四大關卡卡片
+            const grid = document.getElementById('stages-grid');
+            grid.innerHTML = '';
+
+            const badgeTheme = {
+                indigo: 'bg-indigo-100 text-[#4f46e5]',
+                emerald: 'bg-emerald-100 text-[#10b981]',
+                amber: 'bg-amber-100 text-amber-800',
+                rose: 'bg-rose-100 text-[#ef4444]'
+            };
+
+            STAGES_DATA.forEach(st => {
+                const rec = appState.stages[st.id];
+                const isCompleted = rec && rec.status === 'completed';
+                const isInProgress = rec && rec.status === 'in_progress';
+                const isBlockedByOther = lockedStage && lockedStage.id !== st.id;
+
+                let statusTag = '';
+                let btnHtml = '';
+
+                if (isCompleted) {
+                    const passed = rec.correctCount >= 4;
+                    statusTag = `<span class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 font-black text-xs">🔒 已完成單次挑戰 (${rec.correctCount}/5題)</span>`;
+                    btnHtml = `
+                        <button type="button" data-action="view-stage-result" data-stage-id="${st.id}" class="w-full py-3 rounded-xl ${passed ? 'bg-[#10b981] hover:bg-emerald-600 text-white' : 'bg-slate-700 hover:bg-slate-800 text-white'} font-black text-sm transition">
+                            ${passed && !rec.rewardClaimed ? '🥚 檢視結算與孵化神獸 →' : '📊 檢視成績與導師解析 →'}
+                        </button>
+                    `;
+                } else if (isInProgress) {
+                    const doneCount = rec.answers ? rec.answers.length : 0;
+                    statusTag = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 font-black text-xs">⏳ 鎖定進行中（已完成 ${doneCount}/5 題）</span>`;
+                    btnHtml = `
+                        <button type="button" data-action="enter-stage" data-stage-id="${st.id}" class="w-full py-3 rounded-xl bg-[#f59e0b] hover:bg-amber-600 text-white font-black text-sm shadow-xs transition">
+                            繼續完成本關作答 →
+                        </button>
+                    `;
+                } else if (isBlockedByOther) {
+                    statusTag = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-400 font-bold text-xs">⏸️ 請先完成進行中關卡</span>`;
+                    btnHtml = `
+                        <button type="button" disabled class="w-full py-3 rounded-xl bg-slate-200 text-slate-400 font-black text-sm cursor-not-allowed">
+                            暫時鎖定中
+                        </button>
+                    `;
+                } else {
+                    statusTag = `<span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4f46e5] font-bold text-xs">✨ 尚未挑戰（限 1 次）</span>`;
+                    btnHtml = `
+                        <button type="button" data-action="enter-stage" data-stage-id="${st.id}" class="w-full py-3 rounded-xl bg-[#4f46e5] hover:bg-indigo-700 text-white font-black text-sm shadow-xs transition">
+                            進入關卡挑戰 →
+                        </button>
+                    `;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'edu-card edu-card-hover rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <span class="px-3 py-1 rounded-xl font-black text-xs ${badgeTheme[st.color] || 'bg-indigo-100 text-indigo-800'}">${st.badge}</span>
+                            ${statusTag}
+                        </div>
+                        <h4 class="text-lg font-black text-slate-800">${st.name}</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${st.desc}</p>
+                    </div>
+                    <div>
+                        ${btnHtml}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function goDashboard() {
+            if (activeStageId !== null) {
+                const rec = appState.stages[activeStageId];
+                if (rec && rec.status === 'in_progress') {
+                    return;
+                }
+            }
+            activeStageId = null;
+            hideAllViews();
+            document.getElementById('dashboard-view').classList.remove('hidden');
+            renderDashboard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== 7. 單次作答鎖定測驗引擎 ====================
+        function enterStage(stageId) {
+            const rec = appState.stages[stageId];
+            if (rec && rec.status === 'completed') {
+                openStageResult(stageId);
+                return;
+            }
+
+            ensureStageShuffledOrders(stageId);
+            activeStageId = stageId;
+            hideAllViews();
+            document.getElementById('quiz-view').classList.remove('hidden');
+            renderQuizQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderQuizQuestion() {
+            const stage = STAGES_DATA.find(s => s.id === activeStageId);
+            if (!stage) return;
+
+            const rec = ensureStageShuffledOrders(activeStageId);
+            const answeredCount = Array.isArray(rec.answers) ? rec.answers.length : 0;
+
+            if (answeredCount >= stage.questions.length) {
+                openStageResult(activeStageId);
+                return;
+            }
+
+            const backBtn = document.getElementById('quiz-back-btn');
+            const lockedBadge = document.getElementById('quiz-locked-badge');
+            if (rec.status === 'in_progress') {
+                backBtn.classList.add('hidden');
+                lockedBadge.classList.remove('hidden');
+            } else {
+                backBtn.classList.remove('hidden');
+                lockedBadge.classList.add('hidden');
+            }
+
+            const qObj = stage.questions[answeredCount];
+            const order = rec.shuffledOrders[answeredCount] || [0, 1, 2, 3];
+            document.getElementById('quiz-stage-label').textContent = `${stage.badge}：${stage.name}`;
+            document.getElementById('quiz-q-num').textContent = answeredCount + 1;
+            document.getElementById('quiz-progress-bar').style.width = `${((answeredCount + 1) / 5) * 100}%`;
+
+            document.getElementById('quiz-q-code').textContent = qObj.code;
+            document.getElementById('quiz-q-topic').textContent = qObj.topic;
+            document.getElementById('quiz-hint-box').classList.add('hidden');
+            document.getElementById('quiz-hint-text').innerHTML = qObj.hint;
+            document.getElementById('quiz-feedback-panel').classList.add('hidden');
+
+            document.getElementById('quiz-question-text').innerHTML = qObj.q;
+
+            const svgBox = document.getElementById('quiz-svg-box');
+            if (qObj.svg) {
+                svgBox.innerHTML = qObj.svg;
+                svgBox.classList.remove('hidden');
+            } else {
+                svgBox.innerHTML = '';
+                svgBox.classList.add('hidden');
+            }
+
+            const optionsGrid = document.getElementById('quiz-options-grid');
+            optionsGrid.innerHTML = '';
+            const labels = ['(1)', '(2)', '(3)', '(4)'];
+
+            order.forEach((origIdx, displayIdx) => {
+                const optText = qObj.options[origIdx];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.action = 'answer-quiz-option';
+                btn.dataset.displayIdx = String(displayIdx);
+                btn.dataset.origIdx = String(origIdx);
+                btn.className = 'option-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#4f46e5] hover:bg-indigo-50/40 flex items-center gap-3.5 font-bold text-slate-800 text-base sm:text-lg';
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 font-black text-sm flex items-center justify-center shrink-0 pointer-events-none">${labels[displayIdx]}</span>
+                    <span class="leading-snug pointer-events-none">${optText}</span>
+                `;
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(chosenOrigIdx) {
+            const stage = STAGES_DATA.find(s => s.id === activeStageId);
+            if (!stage) return;
+
+            const allBtns = document.querySelectorAll('#quiz-options-grid button');
+            if (allBtns[0] && allBtns[0].disabled) return;
+
+            // 點選任何選項即刻鎖定本關卡為 in_progress
+            const rec = ensureStageShuffledOrders(activeStageId);
+            rec.status = 'in_progress';
+
+            const qIdx = rec.answers.length;
+            const qObj = stage.questions[qIdx];
+            const order = rec.shuffledOrders[qIdx] || [0, 1, 2, 3];
+            const correctDisplayIdx = order.indexOf(qObj.ans);
+            const isCorrect = chosenOrigIdx === qObj.ans;
+
+            rec.answers.push(chosenOrigIdx);
+            if (isCorrect) {
+                rec.correctCount++;
+                if (!appState.masteredIds.includes(qObj.id)) {
+                    appState.masteredIds.push(qObj.id);
+                }
+            } else {
+                const prevWrong = appState.wrongQuestions[qObj.id];
+                const errCount = prevWrong ? (prevWrong.wrongCount || 1) + 1 : 1;
+                appState.wrongQuestions[qObj.id] = {
+                    qId: qObj.id,
+                    stageId: stage.id,
+                    code: qObj.code,
+                    stageLabel: `${stage.badge}：${stage.name}`,
+                    q: qObj.q,
+                    svg: qObj.svg || '',
+                    options: qObj.options,
+                    ans: qObj.ans,
+                    lastWrongChoice: chosenOrigIdx,
+                    wrongCount: errCount,
+                    hint: qObj.hint,
+                    exp: qObj.exp
+                };
+            }
+
+            if (rec.answers.length >= stage.questions.length) {
+                rec.status = 'completed';
+            }
+
+            appState.stages[activeStageId] = rec;
+            saveAppState();
+
+            document.getElementById('header-wrong-count').textContent = getWrongList().length;
+            document.getElementById('quiz-back-btn').classList.add('hidden');
+            document.getElementById('quiz-locked-badge').classList.remove('hidden');
+
+            allBtns.forEach((btn) => {
+                btn.disabled = true;
+                const origIdx = Number(btn.dataset.origIdx);
+                const badge = btn.querySelector('span:first-child');
+                if (origIdx === qObj.ans) {
+                    btn.className = 'option-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-[#10b981] bg-emerald-50 flex items-center gap-3.5 font-bold text-emerald-900 text-base sm:text-lg';
+                    badge.className = 'w-8 h-8 rounded-xl bg-[#10b981] text-white font-black text-sm flex items-center justify-center shrink-0 pointer-events-none';
+                } else if (origIdx === chosenOrigIdx && !isCorrect) {
+                    btn.className = 'option-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-[#ef4444] bg-rose-50 flex items-center gap-3.5 font-bold text-rose-900 text-base sm:text-lg animate-shake';
+                    badge.className = 'w-8 h-8 rounded-xl bg-[#ef4444] text-white font-black text-sm flex items-center justify-center shrink-0 pointer-events-none';
+                } else {
+                    btn.classList.add('opacity-55');
+                }
+            });
+
+            const banner = document.getElementById('quiz-feedback-banner');
+            const icon = document.getElementById('quiz-feedback-icon');
+            const title = document.getElementById('quiz-feedback-title');
+            const sub = document.getElementById('quiz-feedback-sub');
+
+            if (isCorrect) {
+                sfxCorrect();
+                banner.className = 'rounded-2xl p-4 mb-4 flex items-center gap-3 bg-emerald-50 border border-emerald-200 text-emerald-900';
+                icon.textContent = '🎉';
+                title.textContent = '答對了！推理與觀念非常正確！';
+                sub.textContent = `本關目前答對 ${rec.correctCount} 題（達 4 題以上即可獲得一顆神獸蛋）`;
+            } else {
+                sfxWrong();
+                banner.className = 'rounded-2xl p-4 mb-4 flex items-center gap-3 bg-rose-50 border border-rose-200 text-rose-900';
+                icon.textContent = '📌';
+                title.textContent = '答錯了！已自動收錄至「錯題題庫」';
+                sub.innerHTML = `正確答案是：<strong>(${correctDisplayIdx + 1}) ${qObj.options[qObj.ans]}</strong>，請仔細閱讀下方解析！`;
+            }
+
+            document.getElementById('quiz-explanation-text').innerHTML = qObj.exp;
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = (rec.answers.length >= stage.questions.length)
+                ? '查看本關結算成績 →'
+                : '下一題 →';
+            document.getElementById('quiz-feedback-panel').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            const stage = STAGES_DATA.find(s => s.id === activeStageId);
+            const rec = appState.stages[activeStageId];
+            if (!stage || !rec) return;
+
+            if (rec.answers.length >= stage.questions.length) {
+                const finishedId = activeStageId;
+                activeStageId = null;
+                openStageResult(finishedId);
+            } else {
+                renderQuizQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // ==================== 8. 關卡結算與 6 張蓋牌抽獎 ====================
+        function openStageResult(stageId) {
+            const stage = STAGES_DATA.find(s => s.id === stageId);
+            const rec = appState.stages[stageId];
+            if (!stage || !rec) return;
+
+            hideAllViews();
+            document.getElementById('result-view').classList.remove('hidden');
+
+            document.getElementById('res-stage-title').textContent = `${stage.badge}：${stage.name}`;
+            document.getElementById('res-correct').textContent = rec.correctCount;
+            const rate = Math.round((rec.correctCount / 5) * 100);
+            document.getElementById('res-rate').textContent = rate;
+
+            const isPassed = rec.correctCount >= 4;
+            const passBox = document.getElementById('res-pass-box');
+            const passText = document.getElementById('res-pass-text');
+            const drawSection = document.getElementById('draw-section');
+            const noDrawSection = document.getElementById('no-draw-section');
+
+            if (isPassed) {
+                passBox.className = 'bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5';
+                passText.className = 'text-base sm:text-lg font-black text-[#10b981] mt-1';
+                passText.textContent = '🎉 達標過關';
+
+                drawSection.classList.remove('hidden');
+                noDrawSection.classList.add('hidden');
+
+                const triggerBox = document.getElementById('draw-trigger-box');
+                const deckContainer = document.getElementById('draw-deck-container');
+                document.getElementById('open-draw-grid-btn').dataset.stageId = String(stageId);
+
+                if (rec.deckRevealed || rec.rewardClaimed) {
+                    triggerBox.classList.add('hidden');
+                    deckContainer.classList.remove('hidden');
+                    renderSixCards(stageId, rec);
+                } else {
+                    triggerBox.classList.remove('hidden');
+                    deckContainer.classList.add('hidden');
+                }
+            } else {
+                passBox.className = 'bg-rose-50 border border-rose-200 rounded-2xl p-3.5';
+                passText.className = 'text-base sm:text-lg font-black text-[#ef4444] mt-1';
+                passText.textContent = '😢 未達 80%';
+
+                drawSection.classList.add('hidden');
+                noDrawSection.classList.remove('hidden');
+            }
+
+            const stageWrongCount = 5 - rec.correctCount;
+            const wrongNotice = document.getElementById('res-wrong-notice');
+            if (isPassed && stageWrongCount > 0) {
+                document.getElementById('res-wrong-notice-title').textContent =
+                    `本關有 ${stageWrongCount} 題答錯，已自動收錄至錯題題庫`;
+                wrongNotice.classList.remove('hidden');
+            } else {
+                wrongNotice.classList.add('hidden');
+            }
+
+            const reviewList = document.getElementById('res-review-list');
+            reviewList.innerHTML = '';
+            stage.questions.forEach((qObj, idx) => {
+                const userAns = rec.answers[idx];
+                const ok = userAns === qObj.ans;
+                const order = Array.isArray(rec.shuffledOrders) && rec.shuffledOrders[idx]
+                    ? rec.shuffledOrders[idx]
+                    : [0, 1, 2, 3];
+                const userDisplayPos = order.indexOf(userAns);
+                const ansDisplayPos = order.indexOf(qObj.ans);
+                const item = document.createElement('div');
+                item.className = `p-4 sm:p-5 rounded-2xl border-2 ${ok ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'} space-y-2.5`;
+                item.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg font-black text-xs ${ok ? 'bg-[#10b981] text-white' : 'bg-[#ef4444] text-white'}">${qObj.code}</span>
+                            <span class="font-bold text-xs text-slate-600">${qObj.topic}</span>
+                        </div>
+                        <span class="font-black text-xs ${ok ? 'text-[#10b981]' : 'text-[#ef4444]'}">${ok ? '✅ 答對' : '❌ 答錯（已收入錯題庫）'}</span>
+                    </div>
+                    <div class="font-bold text-sm sm:text-base text-slate-800">${qObj.q}</div>
+                    ${qObj.svg ? `<div class="p-2.5 bg-white rounded-xl border border-slate-200 flex justify-center overflow-x-auto">${qObj.svg}</div>` : ''}
+                    <div class="text-xs sm:text-sm flex flex-wrap gap-3">
+                        <span class="font-bold ${ok ? 'text-[#10b981]' : 'text-[#ef4444]'}">你的答案：(${(userDisplayPos >= 0 ? userDisplayPos : userAns) + 1}) ${qObj.options[userAns]}</span>
+                        ${!ok ? `<span class="font-bold text-[#10b981]">正確答案：(${(ansDisplayPos >= 0 ? ansDisplayPos : qObj.ans) + 1}) ${qObj.options[qObj.ans]}</span>` : ''}
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-600 bg-white p-3 rounded-xl border border-slate-200/80 leading-relaxed">
+                        <strong class="text-[#4f46e5]">解析：</strong>${qObj.exp}
+                    </div>
+                `;
+                reviewList.appendChild(item);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function revealDrawDeck(stageId) {
+            const rec = appState.stages[stageId];
+            if (!rec || rec.correctCount < 4) return;
+            rec.deckRevealed = true;
+            if (!Array.isArray(rec.deck) || rec.deck.length !== 3) {
+                rec.deck = createShuffledSixDeck();
+            }
+            appState.stages[stageId] = rec;
+            saveAppState();
+
+            document.getElementById('draw-trigger-box').classList.add('hidden');
+            document.getElementById('draw-deck-container').classList.remove('hidden');
+            renderSixCards(stageId, rec);
+        }
+
+        function renderSixCards(stageId, rec) {
+            if (!Array.isArray(rec.deck) || rec.deck.length !== 3) {
+                rec.deck = createShuffledSixDeck();
+                saveAppState();
+            }
+
+            const grid = document.getElementById('six-cards-grid');
+            const banner = document.getElementById('draw-result-banner');
+            const inst = document.getElementById('draw-instruction');
+            grid.innerHTML = '';
+
+            const hasPicked = rec.rewardClaimed && rec.pickedCardIndex !== null;
+
+            if (hasPicked && rec.drawResult) {
+                inst.textContent = '本關神獸蛋已孵化完成！以下為三顆神獸蛋揭曉內容：';
+                banner.classList.remove('hidden');
+                banner.className = 'mt-4 max-w-md mx-auto rounded-2xl p-4 font-black text-sm sm:text-base bg-amber-100 border-2 border-[#f59e0b] text-amber-950 animate-pop';
+                banner.innerHTML = `🎊 蛋殼破開了！成功孵化【${rec.drawResult.rarity}・${rec.drawResult.icon} ${rec.drawResult.title}】！已收錄進「神獸圖鑑」！`;
+            } else {
+                inst.textContent = '請選擇一顆神獸蛋並點擊敲破蛋殼，孵化你的專屬數學神獸！';
+                banner.classList.add('hidden');
+            }
+
+            const eggShellColors = [
+                'from-amber-400 via-orange-400 to-amber-500 border-amber-200',
+                'from-indigo-500 via-purple-500 to-indigo-600 border-indigo-300',
+                'from-emerald-400 via-teal-500 to-emerald-600 border-emerald-200'
+            ];
+
+            rec.deck.forEach((cardItem, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                if (!hasPicked) {
+                    btn.dataset.action = 'flip-mystery-card';
+                    btn.dataset.stage = String(stageId);
+                    btn.dataset.cardIdx = String(idx);
+                    btn.className = `mystery-card rounded-3xl p-5 bg-gradient-to-br ${eggShellColors[idx % eggShellColors.length]} text-white border-2 shadow-md flex flex-col items-center justify-center min-h-[146px]`;
+                    btn.innerHTML = `
+                        <span class="text-4xl mb-2 animate-egg-wobble pointer-events-none">🥚</span>
+                        <span class="font-black text-sm pointer-events-none">神秘神獸蛋 #${idx + 1}</span>
+                        <span class="text-[11px] text-white/90 mt-1 px-2.5 py-0.5 rounded-full bg-black/15 pointer-events-none">點擊敲破孵化</span>
+                    `;
+                } else {
+                    btn.disabled = true;
+                    const isChosen = idx === rec.pickedCardIndex;
+                    if (isChosen) {
+                        btn.className = 'rounded-3xl p-4 bg-amber-50 border-4 border-[#f59e0b] text-amber-950 flex flex-col items-center justify-center min-h-[146px] shadow-md';
+                    } else {
+                        btn.className = 'rounded-3xl p-4 bg-slate-50 border border-slate-200 text-slate-400 opacity-65 flex flex-col items-center justify-center min-h-[146px]';
+                    }
+                    btn.innerHTML = `
+                        ${isChosen ? '<span class="px-2.5 py-0.5 rounded-full bg-[#ef4444] text-white text-[10px] font-black mb-1">成功孵化</span>' : ''}
+                        <span class="text-[10px] font-black px-2 py-0.5 rounded-md ${isChosen ? 'bg-amber-200 text-amber-900' : 'bg-slate-200 text-slate-500'} mb-1">${cardItem.rarity}</span>
+                        <span class="text-3xl mb-1">${cardItem.icon}</span>
+                        <span class="font-black text-xs text-center leading-snug">${cardItem.title}</span>
+                    `;
+                }
+                grid.appendChild(btn);
+            });
+        }
+
+        function handleFlipMysteryCard(stageId, cardIdx) {
+            const stage = STAGES_DATA.find(s => s.id === stageId);
+            const rec = appState.stages[stageId];
+            if (!stage || !rec || rec.correctCount < 4 || rec.rewardClaimed) return;
+
+            const chosenCard = rec.deck[cardIdx];
+            if (!chosenCard) return;
+
+            rec.rewardClaimed = true;
+            rec.pickedCardIndex = cardIdx;
+            rec.drawResult = { ...chosenCard };
+
+            sfxPrizeWin();
+            appState.wonPrizes.push({
+                stageId: stage.id,
+                stageBadge: stage.badge,
+                stageName: stage.name,
+                rarity: chosenCard.rarity,
+                icon: chosenCard.icon,
+                title: chosenCard.title,
+                desc: chosenCard.desc,
+                time: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })
+            });
+
+            appState.stages[stageId] = rec;
+            saveAppState();
+
+            document.getElementById('header-prize-count').textContent = appState.wonPrizes.length;
+            renderSixCards(stageId, rec);
+        }
+
+        // ==================== 9. 專屬錯題題庫與訂正特訓 ====================
+        function openWrongBank() {
+            hideAllViews();
+            document.getElementById('wrong-bank-view').classList.remove('hidden');
+            renderWrongBank();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderWrongBank() {
+            const wrongList = getWrongList();
+            const pendingCount = wrongList.length;
+            const masteredCount = appState.masteredIds.length;
+
+            document.getElementById('header-wrong-count').textContent = pendingCount;
+            document.getElementById('wb-pending-count').textContent = pendingCount;
+            document.getElementById('wb-mastered-count').textContent = masteredCount;
+            document.getElementById('wb-btn-count').textContent = pendingCount;
+
+            const startBtn = document.getElementById('wb-start-remedial-btn');
+            startBtn.disabled = pendingCount === 0;
+
+            const listEl = document.getElementById('wrong-bank-list');
+            listEl.innerHTML = '';
+
+            if (pendingCount === 0) {
+                listEl.innerHTML = `
+                    <div class="edu-card rounded-3xl p-8 sm:p-12 text-center space-y-3">
+                        <div class="text-5xl">🎉</div>
+                        <h3 class="text-xl font-black text-slate-800">太棒了！目前錯題題庫沒有待複習錯題！</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
+                            在四大關卡實戰測驗中若有答錯題目，系統會自動收錄到這裡供你逐題訂正加強！
+                        </p>
+                        <div class="pt-2">
+                            <button type="button" data-action="go-dashboard" class="px-6 py-3 rounded-xl bg-[#4f46e5] hover:bg-indigo-700 text-white font-black text-sm transition">
+                                返回關卡大廳 →
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            wrongList.forEach(item => {
+                const wrongChoiceIdx = typeof item.lastWrongChoice === 'number' ? item.lastWrongChoice : 0;
+                const chosenText = `(${wrongChoiceIdx + 1}) ${item.options[wrongChoiceIdx]}`;
+                const correctText = `(${item.ans + 1}) ${item.options[item.ans]}`;
+                const card = document.createElement('div');
+                card.className = 'edu-card rounded-3xl p-5 sm:p-6 border-l-4 border-l-[#ef4444] space-y-4';
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-[#ef4444] text-white font-black text-xs px-3 py-1 rounded-xl">${item.code}</span>
+                            <span class="bg-slate-100 text-slate-700 font-bold text-xs px-2.5 py-1 rounded-lg">${item.stageLabel}</span>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-[#ef4444] font-bold text-xs">累計錯誤 ${item.wrongCount || 1} 次</span>
+                    </div>
+
+                    <div class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">
+                        ${item.q}
+                    </div>
+
+                    ${item.svg ? `<div class="p-3 bg-slate-50 border border-slate-200/80 rounded-2xl flex justify-center items-center overflow-x-auto">${item.svg}</div>` : ''}
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900">
+                            <div class="font-black text-[#ef4444] mb-0.5">❌ 當時誤選：</div>
+                            <div class="font-bold">${chosenText}</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                            <div class="font-black text-[#10b981] mb-0.5">✅ 正確答案：</div>
+                            <div class="font-bold">${correctText}</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                        <div class="font-black text-amber-800">💡 老師解題關鍵：${item.hint}</div>
+                        <div class="leading-relaxed pt-1 border-t border-amber-200/70">${item.exp}</div>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        function startRemedialPractice() {
+            const list = getWrongList();
+            if (list.length === 0) return;
+
+            remedialQueue = list.map(item => ({
+                ...item,
+                shuffledOrder: createShuffledOptionOrder()
+            }));
+            remedialIndex = 0;
+
+            hideAllViews();
+            document.getElementById('remedial-quiz-view').classList.remove('hidden');
+            renderRemedialQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderRemedialQuestion() {
+            if (remedialIndex >= remedialQueue.length) {
+                openWrongBank();
+                return;
+            }
+
+            const item = remedialQueue[remedialIndex];
+            const total = remedialQueue.length;
+            const wrongChoiceIdx = typeof item.lastWrongChoice === 'number' ? item.lastWrongChoice : 0;
+            const order = Array.isArray(item.shuffledOrder) ? item.shuffledOrder : [0, 1, 2, 3];
+
+            document.getElementById('rem-q-num').textContent = remedialIndex + 1;
+            document.getElementById('rem-q-total').textContent = total;
+            document.getElementById('rem-progress-bar').style.width = `${((remedialIndex + 1) / total) * 100}%`;
+
+            document.getElementById('rem-tag-num').textContent = item.code;
+            document.getElementById('rem-tag-topic').textContent = item.stageLabel;
+
+            document.getElementById('rem-hint-box').classList.add('hidden');
+            document.getElementById('rem-hint-text').innerHTML = item.hint;
+            document.getElementById('rem-prev-wrong').textContent = item.options[wrongChoiceIdx];
+            document.getElementById('rem-explanation-panel').classList.add('hidden');
+
+            document.getElementById('rem-question-content').innerHTML = item.q;
+            const svgBox = document.getElementById('rem-svg-box');
+            if (item.svg) {
+                svgBox.innerHTML = item.svg;
+                svgBox.classList.remove('hidden');
+            } else {
+                svgBox.innerHTML = '';
+                svgBox.classList.add('hidden');
+            }
+
+            const choiceArea = document.getElementById('rem-choice-area');
+            choiceArea.innerHTML = '';
+            const labels = ['(1)', '(2)', '(3)', '(4)'];
+            order.forEach((origIdx, displayIdx) => {
+                const opt = item.options[origIdx];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.action = 'answer-remedial-option';
+                btn.dataset.displayIdx = String(displayIdx);
+                btn.dataset.origIdx = String(origIdx);
+                btn.className = 'option-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#f59e0b] hover:bg-amber-50/40 flex items-center gap-3.5 font-bold text-slate-800 text-base sm:text-lg';
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 font-black text-sm flex items-center justify-center shrink-0 pointer-events-none">${labels[displayIdx]}</span>
+                    <span class="leading-snug pointer-events-none">${opt}</span>
+                `;
+                choiceArea.appendChild(btn);
+            });
+        }
+
+        function handleRemedialAnswer(chosenOrigIdx) {
+            const item = remedialQueue[remedialIndex];
+            const allBtns = document.querySelectorAll('#rem-choice-area button');
+            if (allBtns[0] && allBtns[0].disabled) return;
+
+            const order = Array.isArray(item.shuffledOrder) ? item.shuffledOrder : [0, 1, 2, 3];
+            const correctDisplayIdx = order.indexOf(item.ans);
+            const isCorrect = chosenOrigIdx === item.ans;
+
+            allBtns.forEach((btn) => {
+                btn.disabled = true;
+                const origIdx = Number(btn.dataset.origIdx);
+                const badge = btn.querySelector('span:first-child');
+                if (origIdx === item.ans) {
+                    btn.className = 'option-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-[#10b981] bg-emerald-50 flex items-center gap-3.5 font-bold text-emerald-900 text-base sm:text-lg';
+                    badge.className = 'w-8 h-8 rounded-xl bg-[#10b981] text-white font-black text-sm flex items-center justify-center shrink-0 pointer-events-none';
+                } else if (origIdx === chosenOrigIdx && !isCorrect) {
+                    btn.className = 'option-btn w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-[#ef4444] bg-rose-50 flex items-center gap-3.5 font-bold text-rose-900 text-base sm:text-lg animate-shake';
+                    badge.className = 'w-8 h-8 rounded-xl bg-[#ef4444] text-white font-black text-sm flex items-center justify-center shrink-0 pointer-events-none';
+                } else {
+                    btn.classList.add('opacity-55');
+                }
+            });
+
+            const banner = document.getElementById('rem-feedback-banner');
+            const icon = document.getElementById('rem-feedback-icon');
+            const title = document.getElementById('rem-feedback-title');
+            const sub = document.getElementById('rem-feedback-sub');
+
+            if (isCorrect) {
+                sfxCorrect();
+                delete appState.wrongQuestions[item.qId];
+                if (!appState.masteredIds.includes(item.qId)) {
+                    appState.masteredIds.push(item.qId);
+                }
+                saveAppState();
+                document.getElementById('header-wrong-count').textContent = getWrongList().length;
+
+                banner.className = 'rounded-2xl p-4 mb-4 flex items-center gap-3 bg-emerald-50 border border-emerald-200 text-emerald-900';
+                icon.textContent = '🎉';
+                title.textContent = '🎉 訂正成功！已從錯題本移除';
+                sub.textContent = '這道題目已經完全掌握並計入已精熟題數，繼續加油！';
+            } else {
+                sfxWrong();
+                if (appState.wrongQuestions[item.qId]) {
+                    appState.wrongQuestions[item.qId].lastWrongChoice = chosenOrigIdx;
+                    appState.wrongQuestions[item.qId].wrongCount = (appState.wrongQuestions[item.qId].wrongCount || 1) + 1;
+                    saveAppState();
+                }
+
+                banner.className = 'rounded-2xl p-4 mb-4 flex items-center gap-3 bg-rose-50 border border-rose-200 text-rose-900';
+                icon.textContent = '💪';
+                title.textContent = '還差一點點！本題將繼續保留在錯題題庫中';
+                sub.innerHTML = `正確答案是：<strong>(${correctDisplayIdx + 1}) ${item.options[item.ans]}</strong>，請仔細閱讀下方解析！`;
+            }
+
+            document.getElementById('rem-explanation-text').innerHTML = item.exp;
+            const nextBtn = document.getElementById('rem-next-btn');
+            nextBtn.textContent = (remedialIndex + 1 >= remedialQueue.length)
+                ? '完成本輪特訓・返回錯題庫 →'
+                : '下一題訂正 →';
+            document.getElementById('rem-explanation-panel').classList.remove('hidden');
+        }
+
+        function nextRemedialQuestion() {
+            remedialIndex++;
+            if (remedialIndex >= remedialQueue.length) {
+                openWrongBank();
+            } else {
+                renderRemedialQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // ==================== 10. 我的神獸圖鑑檢視 ====================
+        function openWalletModal() {
+            const modal = document.getElementById('wallet-modal');
+            const list = document.getElementById('wallet-list');
+            list.innerHTML = '';
+
+            if (appState.wonPrizes.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-8 bg-slate-50 rounded-2xl border border-slate-200">
+                        <div class="text-4xl mb-2">🥚</div>
+                        <div class="font-black text-slate-700 text-sm">目前還沒有孵化任何神獸</div>
+                        <p class="text-xs text-slate-500 mt-1">在關卡中答對 4 題以上（≥ 80%）即可獲得神獸蛋並孵化夥伴！</p>
+                    </div>
+                `;
+            } else {
+                appState.wonPrizes.forEach((p, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'p-3.5 rounded-2xl bg-amber-50 border border-amber-300 flex items-center gap-3';
+                    row.innerHTML = `
+                        <span class="text-3xl shrink-0">${p.icon}</span>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="px-2 py-0.5 rounded-md bg-amber-200 text-amber-950 font-black text-[10px]">${p.rarity || 'SR 史詩'}</span>
+                                    <span class="font-black text-sm text-amber-950">#${idx + 1} ${p.title}</span>
+                                </div>
+                                <span class="text-[11px] font-bold text-amber-700">${p.stageBadge}（${p.stageName}）・${p.time}</span>
+                            </div>
+                            <p class="text-xs text-amber-900 mt-1">${p.desc}</p>
+                        </div>
+                    `;
+                    list.appendChild(row);
+                });
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        // ==================== 11. 全域單一事件委派監聽器 ====================
+        function handleGlobalClick(e) {
+            const target = e.target.closest('[data-action]');
+            if (!target) return;
+            const action = target.dataset.action;
+
+            switch (action) {
+                case 'toggle-sound':
+                    soundEnabled = !soundEnabled;
+                    document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+                    document.getElementById('sound-label').textContent = soundEnabled ? '音效開' : '音效關';
+                    if (soundEnabled) sfxClick();
+                    break;
+
+                case 'go-dashboard':
+                    sfxClick();
+                    goDashboard();
+                    break;
+
+                case 'enter-stage':
+                case 'resume-locked-stage':
+                    sfxClick();
+                    enterStage(Number(target.dataset.stageId));
+                    break;
+
+                case 'view-stage-result':
+                    sfxClick();
+                    openStageResult(Number(target.dataset.stageId));
+                    break;
+
+                case 'toggle-quiz-hint':
+                    sfxClick();
+                    document.getElementById('quiz-hint-box').classList.toggle('hidden');
+                    break;
+
+                case 'answer-quiz-option':
+                    handleQuizAnswer(Number(target.dataset.origIdx));
+                    break;
+
+                case 'next-question':
+                    sfxClick();
+                    nextQuizQuestion();
+                    break;
+
+                case 'reveal-draw-deck':
+                    sfxClick();
+                    revealDrawDeck(Number(target.dataset.stageId));
+                    break;
+
+                case 'flip-mystery-card':
+                    handleFlipMysteryCard(
+                        Number(target.dataset.stage),
+                        Number(target.dataset.cardIdx)
+                    );
+                    break;
+
+                case 'open-wrong-bank':
+                    if (activeStageId !== null) {
+                        const rec = appState.stages[activeStageId];
+                        if (rec && rec.status === 'in_progress') return;
+                    }
+                    activeStageId = null;
+                    sfxClick();
+                    openWrongBank();
+                    break;
+
+                case 'start-remedial':
+                    sfxClick();
+                    startRemedialPractice();
+                    break;
+
+                case 'toggle-rem-hint':
+                    sfxClick();
+                    document.getElementById('rem-hint-box').classList.toggle('hidden');
+                    break;
+
+                case 'answer-remedial-option':
+                    handleRemedialAnswer(Number(target.dataset.origIdx));
+                    break;
+
+                case 'next-remedial-question':
+                    sfxClick();
+                    nextRemedialQuestion();
+                    break;
+
+                case 'open-wallet':
+                    sfxClick();
+                    openWalletModal();
+                    break;
+
+                case 'close-wallet':
+                    sfxClick();
+                    document.getElementById('wallet-modal').classList.add('hidden');
+                    break;
+
+                case 'open-teacher-modal':
+                    sfxClick();
+                    document.getElementById('teacher-pwd-input').value = '';
+                    document.getElementById('teacher-pwd-error').classList.add('hidden');
+                    document.getElementById('teacher-modal').classList.remove('hidden');
+                    break;
+
+                case 'close-teacher-modal':
+                    sfxClick();
+                    document.getElementById('teacher-modal').classList.add('hidden');
+                    break;
+
+                case 'confirm-teacher-reset': {
+                    const pwd = document.getElementById('teacher-pwd-input').value.trim();
+                    if (pwd === '8888') {
+                        sfxClick();
+                        appState = {
+                            stages: {},
+                            wonPrizes: [],
+                            wrongQuestions: {},
+                            masteredIds: []
+                        };
+                        activeStageId = null;
+                        remedialQueue = [];
+                        remedialIndex = 0;
+                        saveAppState();
+                        document.getElementById('teacher-modal').classList.add('hidden');
+                        goDashboard();
+                    } else {
+                        sfxWrong();
+                        document.getElementById('teacher-pwd-error').classList.remove('hidden');
+                    }
+                    break;
+                }
+            }
+        }
+
+        // ==================== 12. 啟動初始化 ====================
+        document.addEventListener('DOMContentLoaded', function () {
+            document.addEventListener('click', handleGlobalClick);
+            loadAppState();
+            renderDashboard();
+        });
+    </script>
+</body>
+</html>
